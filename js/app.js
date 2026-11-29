@@ -224,7 +224,9 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-    // Reveal content once as it enters view; avoid permanent scroll listeners.
+    // Reversible scroll reveal: animate both when entering and leaving view.
+  // Keeping targets observed allows the animation to replay on every visit,
+  // whether the user scrolls down, scrolls back up, or revisits a section.
   const revealTargets = document.querySelectorAll(
     '.journey-year,.skills-box,.project-card,.contact-card,.section-header,.journey-header'
   );
@@ -232,11 +234,9 @@ document.addEventListener('DOMContentLoaded', () => {
   if (reduceMotion || !('IntersectionObserver' in window)) {
     revealTargets.forEach(node => node.classList.add('is-visible'));
   } else {
-    const revealObserver = new IntersectionObserver((entries, observer) => {
+    const revealObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add('is-visible');
-        observer.unobserve(entry.target);
+        entry.target.classList.toggle('is-visible', entry.isIntersecting);
       });
     }, { threshold: 0.12, rootMargin: '0px 0px -5% 0px' });
 
