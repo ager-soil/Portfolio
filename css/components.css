@@ -1977,3 +1977,86 @@ footer {
         animation-duration: 1ms !important;
     }
 }
+
+
+/* =========================================================
+   LIQUID GLASS ICONS — NAVIGATION + CONTACT ACTIONS
+   Theme-matched to the existing cyber-green visual system.
+   ========================================================= */
+.glass-navbar .nav-pill {
+    position: relative;
+    gap: 10px;
+    border: 1px solid transparent;
+    transition: color 220ms ease, background 220ms ease, border-color 220ms ease, transform 220ms ease, box-shadow 220ms ease;
+}
+.glass-navbar .nav-pill > i {
+    display: inline-grid;
+    place-items: center;
+    flex: 0 0 30px;
+    width: 30px;
+    height: 30px;
+    border: 1px solid rgba(130, 255, 190, 0.2);
+    border-radius: 10px;
+    color: var(--primary-glow);
+    font-size: 0.82rem;
+    background: linear-gradient(145deg, rgba(255,255,255,.12), rgba(57,255,156,.035));
+    -webkit-backdrop-filter: blur(14px) saturate(145%);
+    backdrop-filter: blur(14px) saturate(145%);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 4px 14px rgba(0,0,0,.16), 0 0 12px rgba(57,255,156,.045);
+    transition: inherit;
+}
+.glass-navbar .nav-pill:hover,
+.glass-navbar .nav-pill.active {
+    transform: translateY(-1px);
+    border-color: rgba(57,255,156,.22);
+    background: linear-gradient(135deg, rgba(57,255,156,.11), rgba(255,255,255,.035));
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 5px 18px rgba(0,0,0,.13);
+}
+.glass-navbar .nav-pill:hover > i,
+.glass-navbar .nav-pill.active > i {
+    border-color: rgba(57,255,156,.42);
+    background: linear-gradient(145deg, rgba(57,255,156,.2), rgba(255,255,255,.055));
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.2), 0 0 18px rgba(57,255,156,.12);
+}
+.glass-action-icon,
+.contact-message-button > i {
+    display: inline-grid;
+    place-items: center;
+    flex: 0 0 34px;
+    width: 34px;
+    height: 34px;
+    border: 1px solid rgba(130,255,190,.26);
+    border-radius: 11px;
+    color: #dffff0;
+    background: linear-gradient(145deg, rgba(255,255,255,.16), rgba(57,255,156,.07));
+    -webkit-backdrop-filter: blur(16px) saturate(150%);
+    backdrop-filter: blur(16px) saturate(150%);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.2), 0 5px 16px rgba(0,0,0,.18), 0 0 16px rgba(57,255,156,.08);
+    font-size: 1rem;
+    line-height: 1;
+}
+.btn-secondary .glass-action-icon { margin: -5px 0; font-size: 1.05rem; }
+.btn-secondary:hover .glass-action-icon,
+.contact-message-button:hover > i {
+    border-color: rgba(57,255,156,.48);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.24), 0 0 20px rgba(57,255,156,.18);
+    transform: translateY(-1px);
+}
+.contact-message-button { justify-content: center; gap: 12px; min-width: 160px; }
+.contact-message-button > i {
+    color: #082015;
+    background: linear-gradient(145deg, rgba(255,255,255,.42), rgba(255,255,255,.12));
+    border-color: rgba(255,255,255,.34);
+    transition: inherit;
+}
+@media (max-width: 900px) {
+    .glass-navbar .nav-pill { gap: 0; }
+    .glass-navbar .nav-pill > i { flex-basis: 32px; width: 32px; height: 32px; }
+}
+@media (max-width: 600px) {
+    .glass-navbar .nav-pill > i { flex-basis: 30px; width: 30px; height: 30px; }
+    .glass-action-icon, .contact-message-button > i { width: 32px; height: 32px; flex-basis: 32px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .glass-navbar .nav-pill, .glass-navbar .nav-pill > i, .glass-action-icon, .contact-message-button > i { transition: none !important; }
+}
