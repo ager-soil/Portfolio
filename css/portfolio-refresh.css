@@ -1077,3 +1077,39 @@ body.dark-theme {
 /* Keep direct finger movement available to the 3D card instead of browser gestures. */
 .card-3d-wrapper {touch-action:none}
 .card-3d:active .card-glass-glow {opacity:1}
+
+
+/* HERO PROFILE AVATAR — larger brass-edged circular medallion. */
+.avatar-placeholder {
+  width: 124px;
+  height: 124px;
+  flex: 0 0 124px;
+  border-color: var(--antique-brass, #B59650);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.28),
+    0 0 30px rgba(181,150,80,.16),
+    0 0 0 1px rgba(181,150,80,.12);
+}
+
+/* The hero mail glyph uses the same Font Awesome icon language as the nav. */
+.hero-actions .glass-action-icon {
+  color: var(--brass-light, #D1B875);
+  border-color: rgba(181,150,80,.42);
+  background: linear-gradient(145deg, rgba(255,255,255,.13), rgba(181,150,80,.10));
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.20),
+    0 5px 16px rgba(0,0,0,.18),
+    0 0 16px rgba(181,150,80,.10);
+}
+.hero-actions .btn-secondary:hover .glass-action-icon {
+  border-color: rgba(209,184,117,.68);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.24), 0 0 20px rgba(181,150,80,.20);
+}
+
+@media (max-width: 600px) {
+  .avatar-placeholder {
+    width: 116px;
+    height: 116px;
+    flex-basis: 116px;
+  }
+}
