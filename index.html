@@ -411,5 +411,51 @@
   <script src="js/app.js"></script>
   <script src="js/preloader.js"></script>
   <script src="js/cyber-network.js"></script>
+
+  <!-- AgriTech-themed custom cursor: leaf + orbital sensor -->
+  <div class="eco-cursor" id="eco-cursor" aria-hidden="true">
+    <span class="eco-cursor-orbit"></span><span class="eco-cursor-leaf">✦</span>
+    <span class="eco-cursor-satellite"></span>
+  </div>
+  <div class="eco-cursor-trail" id="eco-cursor-trail" aria-hidden="true"></div>
+
+  <script>
+  (() => {
+    const cursor = document.getElementById('eco-cursor');
+    const trail = document.getElementById('eco-cursor-trail');
+    if (!cursor || !trail || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let hideTimer, lastTrail = 0;
+    const move = (event) => {
+      const x = event.clientX, y = event.clientY;
+      cursor.style.opacity = '1';
+      cursor.style.transform = `translate3d(${x + 13}px,${y + 13}px,0)`;
+      if (event.pointerType === 'touch' || event.pointerType === 'pen') {
+        clearTimeout(hideTimer);
+        hideTimer = setTimeout(() => cursor.style.opacity = '0', 1750);
+      }
+      if (performance.now() - lastTrail > 75) {
+        lastTrail = performance.now();
+        const dot = document.createElement('span');
+        dot.className = 'eco-trail-dot';
+        dot.style.left = x + 'px'; dot.style.top = y + 'px';
+        trail.appendChild(dot);
+        setTimeout(() => dot.remove(), 520);
+      }
+    };
+    window.addEventListener('pointermove', move, { passive: true });
+    window.addEventListener('pointerdown', (event) => {
+      cursor.classList.add('is-pressed');
+      move(event);
+      setTimeout(() => cursor.classList.remove('is-pressed'), 220);
+      if (event.pointerType !== 'mouse') {
+        clearTimeout(hideTimer);
+        hideTimer = setTimeout(() => cursor.style.opacity = '0', 1900);
+      }
+    }, { passive: true });
+    window.addEventListener('pointerleave', () => { cursor.style.opacity = '0'; });
+    window.addEventListener('pointerenter', () => { cursor.style.opacity = '1'; });
+  })();
+  </script>
+
 </body>
 </html>
