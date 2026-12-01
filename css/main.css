@@ -33,12 +33,32 @@ body {
 /* Three.js Background Canvas */
 #bg-canvas {
   position: fixed;
-  top: 0;
-  left: 0;
+  inset: 0;
   width: 100vw;
   height: 100vh;
-  z-index: -1;
+  z-index: 0;
   pointer-events: none;
+  opacity: .88;
+}
+
+/* Keep both animated background layers behind readable page content. */
+main, .navbar-wrapper, .site-footer {
+  position: relative;
+  z-index: 2;
+}
+
+#cyber-network-canvas {
+  z-index: 1 !important;
+  opacity: .58 !important;
+}
+
+@media (max-width: 700px) {
+  #bg-canvas { opacity: .55; }
+  #cyber-network-canvas { opacity: .38 !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #bg-canvas { opacity: .38; }
 }
 
 /* Typography Headings */
