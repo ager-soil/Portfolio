@@ -7,6 +7,24 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!preloader || !textElement) return;
 
     const targetText = textElement.textContent.trim() || "INITIALIZING INFOSPACE";
+
+    // Give the glass loading panel a restrained 3D response to pointer movement.
+    const glassPanel = preloader.querySelector(".preloader-content");
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (glassPanel && !reduceMotion.matches && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+        glassPanel.addEventListener("pointermove", (event) => {
+            const bounds = glassPanel.getBoundingClientRect();
+            const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+            const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+            glassPanel.style.setProperty("--card-tilt-x", (-y * 7).toFixed(2) + "deg");
+            glassPanel.style.setProperty("--card-tilt-y", (x * 9).toFixed(2) + "deg");
+        });
+        glassPanel.addEventListener("pointerleave", () => {
+            glassPanel.style.setProperty("--card-tilt-x", "2.5deg");
+            glassPanel.style.setProperty("--card-tilt-y", "-3deg");
+        });
+    }
+
     const charset = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789%#@&$*";
     const characterPositions = [];
 
