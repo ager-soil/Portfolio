@@ -1151,3 +1151,48 @@ body.dark-theme {
 @media(prefers-reduced-motion:reduce) {
   #preloader .preloader-content { transform:none!important;will-change:auto; }
 }
+
+
+/* Botanical custom cursor — leaf glyph with a tiny orbiting sensor */
+@media (pointer:fine) {
+  html, html * { cursor: none !important; }
+}
+.eco-cursor {
+  position: fixed; z-index: 99999; left: 0; top: 0; width: 34px; height: 34px;
+  pointer-events: none; opacity: 0; transform: translate3d(-80px,-80px,0);
+  transition: opacity .2s ease; will-change: transform;
+}
+.eco-cursor-leaf {
+  position: absolute; inset: 2px; display: grid; place-items: center;
+  width: 27px; height: 27px; border-radius: 50%;
+  color: #c7e7a0; font-size: 20px; line-height: 1;
+  background: radial-gradient(circle,rgba(163,211,119,.2),rgba(163,211,119,.035) 70%);
+  filter: drop-shadow(0 0 7px rgba(164,220,119,.75));
+  animation: ecoLeafPulse 1.7s ease-in-out infinite;
+}
+.eco-cursor-orbit {
+  position: absolute; inset: -1px; border: 1px solid rgba(178,218,133,.72);
+  border-radius: 50%; animation: ecoOrbitSpin 3.2s linear infinite;
+}
+.eco-cursor-satellite {
+  position: absolute; width: 6px; height: 6px; right: -1px; top: 2px;
+  border-radius: 50%; background: #e4d39a; box-shadow: 0 0 9px #e4d39a;
+}
+.eco-cursor.is-pressed { scale: .78; }
+.eco-trail-dot {
+  position: fixed; z-index: 99998; width: 5px; height: 5px; border-radius: 50%;
+  pointer-events: none; background: rgba(174,220,132,.75);
+  box-shadow: 0 0 9px rgba(174,220,132,.7);
+  transform: translate(-50%,-50%); animation: ecoTrailFade .52s ease-out forwards;
+}
+@keyframes ecoOrbitSpin { to { transform: rotate(360deg); } }
+@keyframes ecoLeafPulse { 0%,100% { transform: rotate(-12deg) scale(.94); } 50% { transform: rotate(12deg) scale(1.12); } }
+@keyframes ecoTrailFade { to { opacity: 0; transform: translate(-50%,-50%) scale(.1); } }
+@media (pointer:coarse) {
+  .eco-cursor { width: 42px; height: 42px; }
+  .eco-cursor-leaf { width: 34px; height: 34px; font-size: 24px; }
+  .eco-cursor-orbit { inset: -2px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .eco-cursor, .eco-cursor-leaf, .eco-cursor-orbit, .eco-trail-dot { animation: none !important; transition: none !important; }
+}
