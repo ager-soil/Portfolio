@@ -179,6 +179,66 @@
     })
   ));
 
+  // Deep-space starfield: deterministic point positions, low draw-call overhead.
+  const starPositions = [];
+  for (let i = 0; i < 520; i++) {
+    starPositions.push(
+      (Math.random() - 0.5) * 34,
+      (Math.random() - 0.5) * 20,
+      -4 - Math.random() * 24
+    );
+  }
+  const starGeometry = new THREE.BufferGeometry();
+  starGeometry.setAttribute("position", new THREE.Float32BufferAttribute(starPositions, 3));
+  const stars = new THREE.Points(starGeometry, new THREE.PointsMaterial({
+    color: 0xb8e9dc, size: 0.025, transparent: true, opacity: 0.62,
+    sizeAttenuation: true
+  }));
+  scene.add(stars);
+
+  // Satellite in a tilted orbit, with small solar panels and tracking beacons.
+  const satelliteOrbit = new THREE.Group();
+  satelliteOrbit.rotation.set(1.08, 0.28, -0.32);
+  planetGroup.add(satelliteOrbit);
+
+  const satellite = new THREE.Group();
+  satellite.position.set(2.45, 0, 0);
+  satellite.rotation.z = 0.18;
+  satelliteOrbit.add(satellite);
+
+  const satelliteBody = new THREE.Mesh(
+    new THREE.BoxGeometry(0.16, 0.18, 0.2),
+    new THREE.MeshStandardMaterial({ color: 0xb8c9c1, metalness: 0.78, roughness: 0.28, emissive: 0x183d37 })
+  );
+  satellite.add(satelliteBody);
+  const panelMaterial = new THREE.MeshBasicMaterial({ color: 0x4a9d9b, wireframe: true });
+  [-1, 1].forEach(side => {
+    const panel = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.025, 0.19), panelMaterial);
+    panel.position.x = side * 0.31;
+    satellite.add(panel);
+  });
+  const beacon = new THREE.Mesh(
+    new THREE.SphereGeometry(0.055, 12, 12),
+    new THREE.MeshBasicMaterial({ color: 0x9dffe9 })
+  );
+  beacon.position.set(0, 0.13, 0);
+  satellite.add(beacon);
+
+  const trackingBeacons = [];
+  [0.25, 2.55, 4.55].forEach((angle, index) => {
+    const marker = new THREE.Mesh(
+      new THREE.SphereGeometry(index === 0 ? 0.045 : 0.028, 12, 12),
+      new THREE.MeshBasicMaterial({
+        color: index === 0 ? 0xc7f36b : 0x62e8d1,
+        transparent: true,
+        opacity: 0.9
+      })
+    );
+    marker.position.set(Math.cos(angle) * 1.77, Math.sin(angle) * 1.77, 0.08);
+    planetGroup.add(marker);
+    trackingBeacons.push(marker);
+  });
+
   const ambient = new THREE.AmbientLight(0x8dbbb0, 1.0);
   scene.add(ambient);
   const keyLight = new THREE.DirectionalLight(0xc8ffe7, 2.0);
@@ -238,6 +298,9 @@
       pointer.x += (pointer.targetX - pointer.x) * 0.035;
       pointer.y += (pointer.targetY - pointer.y) * 0.035;
       orbit.rotation.z += delta * 0.025;
+      satelliteOrbit.rotation.y += delta * 0.19;
+      satellite.rotation.y += delta * 0.35;
+      stars.rotation.y += delta * 0.0008;
     }
     renderer.render(scene, camera);
     animationId = window.requestAnimationFrame(render);
