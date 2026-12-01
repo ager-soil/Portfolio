@@ -1113,3 +1113,41 @@ body.dark-theme {
     flex-basis: 116px;
   }
 }
+
+
+/* PRELOADER — dimensional liquid-glass panel with subtle pointer tilt */
+#preloader { perspective:1500px; perspective-origin:50% 44%; }
+#preloader .preloader-content {
+  --card-tilt-x:2.5deg; --card-tilt-y:-3deg;
+  transform-style:preserve-3d;
+  transform:rotateX(var(--card-tilt-x)) rotateY(var(--card-tilt-y)) translateZ(0);
+  border-color:rgba(233,230,217,.30);
+  background:
+    linear-gradient(135deg,rgba(255,255,255,.19),rgba(255,255,255,.035) 36%,rgba(181,150,80,.075) 72%,rgba(255,255,255,.055)),
+    linear-gradient(145deg,rgba(36,75,56,.58),rgba(10,16,12,.76));
+  box-shadow:0 48px 100px rgba(0,0,0,.58),0 18px 35px rgba(0,0,0,.32),
+    0 0 0 1px rgba(255,255,255,.045),inset 0 2px 0 rgba(255,255,255,.34),
+    inset 0 -2px 0 rgba(181,150,80,.15),inset 10px 0 24px rgba(255,255,255,.025);
+  transition:transform 450ms cubic-bezier(.2,.8,.2,1),box-shadow 450ms ease,filter 850ms ease;
+  will-change:transform;
+}
+#preloader .preloader-content::before {
+  transform:translateZ(2px);
+  background:linear-gradient(118deg,rgba(255,255,255,.24),transparent 24% 66%,rgba(181,150,80,.10)),
+    linear-gradient(180deg,rgba(255,255,255,.045),transparent 28%,rgba(0,0,0,.10));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.24);
+}
+#preloader .preloader-kicker,#preloader .preloader-emblem,#preloader .preloader-text-container,
+#preloader .preloader-progress-track,#preloader .preloader-footer { transform:translateZ(24px); }
+#preloader .preloader-emblem { filter:drop-shadow(0 12px 15px rgba(0,0,0,.28)); }
+#preloader .preloader-progress-track { box-shadow:0 3px 10px rgba(0,0,0,.24),inset 0 1px 2px rgba(0,0,0,.35); }
+#preloader .preloader-content:hover {
+  box-shadow:0 58px 115px rgba(0,0,0,.62),0 24px 42px rgba(0,0,0,.36),
+    0 0 38px rgba(181,150,80,.09),inset 0 2px 0 rgba(255,255,255,.38),inset 0 -2px 0 rgba(181,150,80,.18);
+}
+@media(max-width:600px) {
+  #preloader .preloader-content { --card-tilt-x:1deg;--card-tilt-y:0deg;transform:rotateX(var(--card-tilt-x)) rotateY(var(--card-tilt-y)); }
+}
+@media(prefers-reduced-motion:reduce) {
+  #preloader .preloader-content { transform:none!important;will-change:auto; }
+}
