@@ -1206,3 +1206,61 @@ body.dark-theme {
 @media (prefers-reduced-motion:reduce) {
   .eco-cursor, .eco-cursor-leaf, .eco-cursor-orbit, .eco-trail-dot { animation: none !important; transition: none !important; }
 }
+
+
+/* Mobile dropdown fix: keep the menu above page content and fully interactive. */
+@media (max-width: 700px) {
+  .navbar-wrapper { z-index: 10000 !important; pointer-events: none; }
+  .navbar-wrapper .glass-navbar {
+    position: relative !important;
+    width: auto !important;
+    min-width: 54px !important;
+    max-width: calc(100vw - 28px) !important;
+    min-height: 54px !important;
+    overflow: visible !important;
+    isolation: isolate;
+    pointer-events: auto !important;
+  }
+  .navbar-wrapper .glass-navbar #primary-navigation {
+    position: absolute !important;
+    top: calc(100% + 10px) !important;
+    right: 0 !important;
+    left: auto !important;
+    z-index: 10001 !important;
+    display: flex !important;
+    width: min(230px, calc(100vw - 28px)) !important;
+    max-height: calc(100dvh - 100px);
+    overflow-y: auto;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    gap: 5px !important;
+    margin: 0 !important;
+    padding: 9px !important;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-7px) scale(.98);
+    background: rgba(16, 21, 18, .97) !important;
+    border: 1px solid rgba(209,184,117,.35);
+    border-radius: 16px;
+    box-shadow: 0 18px 44px rgba(0,0,0,.48);
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    backdrop-filter: blur(24px) saturate(160%);
+    transition: opacity .2s ease, transform .2s ease, visibility .2s ease;
+  }
+  .navbar-wrapper .glass-navbar.nav-open #primary-navigation {
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    transform: translateY(0) scale(1) !important;
+  }
+  .navbar-wrapper .glass-navbar #primary-navigation .nav-pill {
+    display: flex !important;
+    width: 100% !important;
+    min-height: 44px !important;
+    justify-content: flex-start !important;
+    padding: 10px 13px !important;
+  }
+  .navbar-wrapper .glass-navbar .nav-menu-toggle { pointer-events: auto !important; }
+}
