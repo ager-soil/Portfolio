@@ -79,6 +79,7 @@
     <link rel="stylesheet" href="css/3d-card.css">
     <link rel="stylesheet" href="css/portfolio-refresh.css">
     <link rel="stylesheet" href="css/liquid-metal.css">
+    <link rel="stylesheet" href="css/seasonal-greetings.css">
 </head>
 
 <body class="dark-theme">
@@ -383,6 +384,40 @@
 
   </main>
 
+
+  <!-- Seasonal cinematic greeting: Christmas 2026 transitions into New Year 2027 -->
+  <section id="seasonal-celebration" aria-label="Seasonal greetings" aria-live="polite">
+    <div class="seasonal-grid" aria-hidden="true"></div>
+    <div class="seasonal-grain" aria-hidden="true"></div>
+    <button class="seasonal-skip" type="button">Skip intro <span aria-hidden="true">↗</span></button>
+    <div class="seasonal-scene christmas-scene">
+      <div class="snow-field" aria-hidden="true"></div>
+      <div class="seasonal-content">
+        <div class="christmas-tree" aria-hidden="true">
+          <span class="tree-star">✦</span><span class="tree-layer one"></span><span class="tree-layer two"></span><span class="tree-layer three"></span><span class="tree-trunk"></span>
+          <i class="tree-light l1"></i><i class="tree-light l2"></i><i class="tree-light l3"></i><i class="tree-light l4"></i><i class="tree-light l5"></i>
+        </div>
+        <p class="seasonal-eyebrow">A SEASON OF LIGHT · 25 DECEMBER 2026</p>
+        <h2 class="seasonal-title"><span class="metal-text">Merry Christmas</span></h2>
+        <p class="seasonal-subtitle">May your days glow with wonder, warmth and possibility.</p>
+        <p class="seasonal-signature">PEACE · JOY · NEW BEGINNINGS</p>
+      </div>
+    </div>
+    <div class="seasonal-scene newyear-scene">
+      <div class="seasonal-content">
+        <p class="seasonal-eyebrow">THE FINAL MOMENTS OF ONE ORBIT · THE FIRST LIGHT OF ANOTHER</p>
+        <div class="year-stage" aria-label="2026 transforms into 2027">
+          <span class="year-orbit" aria-hidden="true"></span><span class="year-arrow" aria-hidden="true"></span>
+          <span class="year-digit">202</span><span class="year-digit year-six">6</span><span class="year-digit year-seven">7</span>
+        </div>
+        <h2 class="seasonal-title"><span class="metal-text">Happy New Year</span></h2>
+        <p class="seasonal-subtitle">2026 is becoming a memory. 2027 is becoming a possibility.</p>
+        <p class="seasonal-signature">NEW YEAR · NEW ORBIT · INFINITE POSSIBILITIES</p>
+      </div>
+      <div class="seasonal-flash" aria-hidden="true"></div>
+    </div>
+  </section>
+
   <!-- Footer -->
   <footer class="site-footer glass-card">
     <div class="footer-inner">
@@ -400,6 +435,7 @@
   <script src="js/dynamic-rotator.js"></script>
   <script src="js/app.js"></script>
   <script src="js/preloader.js"></script>
+  <script src="js/seasonal-greetings.js"></script>
   <script src="js/cyber-network.js"></script>
 
   <!-- AgriTech-themed custom cursor: leaf + orbital sensor -->
