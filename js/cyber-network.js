@@ -1,7 +1,7 @@
 /* TOP-RIGHT CYBER NETWORK — bronze / copper signal field. */
 (() => {
  "use strict";
- const C={desktopDensity:.00017,mobileDensity:.000075,min:28,max:118,mobileMax:48,distance:158,speed:.30,pulse:.014,dpr:1.6,mobileDpr:1.1};
+ const C={desktopDensity:.00017,mobileDensity:.000075,min:28,max:118,mobileMax:30,distance:158,mobileDistance:126,speed:.30,pulse:.014,dpr:1.6,mobileDpr:1.0};
  const reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
  const canvas=document.createElement("canvas");canvas.id="cyber-network-canvas";canvas.setAttribute("aria-hidden","true");
  const mount=()=>{if(document.body&&!document.getElementById(canvas.id))document.body.prepend(canvas)};
@@ -22,7 +22,7 @@
   const mobile=innerWidth<700,density=mobile?C.mobileDensity:C.desktopDensity,count=Math.max(C.min,Math.min(mobile?C.mobileMax:C.max,Math.round(w*h*density)));
   if(particles.length)particles.forEach(p=>{p.x*=w/ow;p.y*=h/oh});particles=Array.from({length:count},()=>new Particle())
  }
- function connections(){const max2=C.distance*C.distance;for(let i=0;i<particles.length;i++){const a=particles[i];for(let j=i+1;j<particles.length;j++){const b=particles[j],dx=b.x-a.x,dy=b.y-a.y,d2=dx*dx+dy*dy;if(d2>max2)continue;const near=1-Math.sqrt(d2)/C.distance;const warm=(a.warm||b.warm);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.strokeStyle=warm?`rgba(201,139,91,${.14+near*.35})`:`rgba(105,199,207,${.10+near*.25})`;ctx.lineWidth=.75+near*.75;ctx.shadowColor=warm?"rgba(194,123,74,.38)":"rgba(81,190,201,.28)";ctx.shadowBlur=6;ctx.stroke();ctx.shadowBlur=0}}
+ function connections(){const mobile=innerWidth<700,maxDistance=mobile?C.mobileDistance:C.distance,max2=maxDistance*maxDistance;for(let i=0;i<particles.length;i++){const a=particles[i];for(let j=i+1;j<particles.length;j++){const b=particles[j],dx=b.x-a.x,dy=b.y-a.y,d2=dx*dx+dy*dy;if(d2>max2)continue;const near=1-Math.sqrt(d2)/maxDistance;const warm=(a.warm||b.warm);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.strokeStyle=warm?`rgba(201,139,91,${.14+near*.35})`:`rgba(105,199,207,${.10+near*.25})`;ctx.lineWidth=.75+near*.75;ctx.shadowColor=warm?"rgba(194,123,74,.38)":"rgba(81,190,201,.28)";ctx.shadowBlur=mobile?2:6;ctx.stroke();ctx.shadowBlur=0}}
   if(pointer.active)for(const p of particles){const d=Math.hypot(pointer.x-p.x,pointer.y-p.y);if(d>190)continue;ctx.beginPath();ctx.moveTo(pointer.x,pointer.y);ctx.lineTo(p.x,p.y);ctx.strokeStyle=`rgba(240,190,145,${(1-d/190)*.48})`;ctx.lineWidth=1;ctx.stroke()}
  }
  function dataPulse(dt){pulseClock+=dt;if(pulseClock<70)return;pulseClock=0;if(Math.random()>C.pulse)return;const a=particles[Math.floor(Math.random()*particles.length)];let nearest=null,dist=C.distance;for(const b of particles){if(b===a)continue;const d=Math.hypot(b.x-a.x,b.y-a.y);if(d<dist){dist=d;nearest=b}}if(!nearest)return;const t=Math.random(),x=a.x+(nearest.x-a.x)*t,y=a.y+(nearest.y-a.y)*t;ctx.beginPath();ctx.arc(x,y,2.2,0,Math.PI*2);ctx.fillStyle="rgba(255,231,207,.98)";ctx.shadowColor="rgba(229,157,101,1)";ctx.shadowBlur=18;ctx.fill();ctx.shadowBlur=0}
