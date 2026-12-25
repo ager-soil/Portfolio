@@ -1,75 +1,58 @@
+// Portfolio intro loader: progress animation and automatic handoff to the page.
 document.addEventListener("DOMContentLoaded", () => {
     const preloader = document.getElementById("preloader");
-    const textElement = document.getElementById("casino-text");
-    const progressFill = document.querySelector(".preloader-progress-fill");
-    const percentElement = document.querySelector(".preloader-percent");
+    if (!preloader) return;
 
-    if (!preloader || !textElement) return;
+    const progressFill = preloader.querySelector(".preloader-progress-fill");
+    const percentElement = preloader.querySelector(".preloader-percent");
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    const targetText = textElement.textContent.trim() || "INITIALIZING INFOSPACE";
+    // The decorative microcopy was removed from the intro markup. The loader
+    // must not depend on a text element to advance or dismiss itself.
+    const duration = reduceMotion ? 500 : 1900;
+    let startTime = 0;
+    let finished = false;
 
-    // Give the glass loading panel a restrained 3D response to pointer movement.
-    const glassPanel = preloader.querySelector(".preloader-content");
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (glassPanel && !reduceMotion.matches && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-        glassPanel.addEventListener("pointermove", (event) => {
-            const bounds = glassPanel.getBoundingClientRect();
-            const x = (event.clientX - bounds.left) / bounds.width - 0.5;
-            const y = (event.clientY - bounds.top) / bounds.height - 0.5;
-            glassPanel.style.setProperty("--card-tilt-x", (-y * 7).toFixed(2) + "deg");
-            glassPanel.style.setProperty("--card-tilt-y", (x * 9).toFixed(2) + "deg");
-        });
-        glassPanel.addEventListener("pointerleave", () => {
-            glassPanel.style.setProperty("--card-tilt-x", "2.5deg");
-            glassPanel.style.setProperty("--card-tilt-y", "-3deg");
-        });
-    }
+    const finish = () => {
+        if (finished) return;
+        finished = true;
 
-    const charset = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789%#@&$*";
-    const characterPositions = [];
+        if (progressFill) progressFill.style.width = "100%";
+        if (percentElement) percentElement.textContent = "100%";
 
-    for (let i = 0; i < targetText.length; i++) {
-        if (targetText[i] !== " ") characterPositions.push(i);
-    }
+        preloader.classList.add("sequence-complete");
+        window.setTimeout(() => {
+            preloader.classList.add("fade-out");
+        }, reduceMotion ? 80 : 350);
 
-    let revealedCharacters = 0;
-    let frame = 0;
-    const framesPerCharacter = 2;
-    const frameDelay = 34;
+        // Match the CSS fade duration, then remove the overlay from layout.
+        window.setTimeout(() => {
+            preloader.style.display = "none";
+            preloader.setAttribute("aria-hidden", "true");
+        }, reduceMotion ? 180 : 1450);
+    };
 
-    const scrambleInterval = setInterval(() => {
-        frame++;
-        if (frame % framesPerCharacter === 0 && revealedCharacters < characterPositions.length) {
-            revealedCharacters++;
+    const animateProgress = (timestamp) => {
+        if (!startTime) startTime = timestamp;
+        const elapsed = timestamp - startTime;
+        const linearProgress = Math.min(1, elapsed / duration);
+        // Ease out smoothly while keeping the percentage tied to the bar.
+        const easedProgress = 1 - Math.pow(1 - linearProgress, 2);
+        const percent = Math.min(100, Math.round(easedProgress * 100));
+
+        if (progressFill) progressFill.style.width = percent + "%";
+        if (percentElement) percentElement.textContent = String(percent).padStart(2, "0") + "%";
+
+        if (linearProgress < 1) {
+            window.requestAnimationFrame(animateProgress);
+        } else {
+            finish();
         }
+    };
 
-        let output = "";
-        for (let i = 0; i < targetText.length; i++) {
-            if (targetText[i] === " ") {
-                output += " ";
-                continue;
-            }
-            const position = characterPositions.indexOf(i);
-            output += position < revealedCharacters
-                ? targetText[i]
-                : charset[Math.floor(Math.random() * charset.length)];
-        }
+    window.requestAnimationFrame(animateProgress);
 
-        textElement.textContent = output;
-
-        const progress = Math.min(100, Math.round((revealedCharacters / characterPositions.length) * 100));
-        if (progressFill) progressFill.style.width = progress + "%";
-        if (percentElement) percentElement.textContent = String(progress).padStart(2, "0") + "%";
-
-        if (revealedCharacters >= characterPositions.length) {
-            clearInterval(scrambleInterval);
-            textElement.textContent = targetText;
-            if (progressFill) progressFill.style.width = "100%";
-            if (percentElement) percentElement.textContent = "100%";
-
-            preloader.classList.add("sequence-complete");
-            setTimeout(() => preloader.classList.add("fade-out"), 700);
-            setTimeout(() => { preloader.style.display = "none"; }, 1700);
-        }
-    }, frameDelay);
+    // Safety net: even if animation frames are throttled in the background,
+    // the intro cannot remain over the portfolio indefinitely.
+    window.setTimeout(finish, duration + 1200);
 });
