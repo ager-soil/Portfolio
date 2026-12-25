@@ -160,8 +160,10 @@
                     <span class="material-symbols-rounded" aria-hidden="true">mail</span>
                     Get In Touch
                 </a>
+                <button class="hero-seasonal-trigger" id="christmas-trigger" type="button" aria-expanded="false" aria-controls="hero-christmas-tree"><span class="material-symbols-rounded">park</span> Reveal Christmas</button>
             </div>
-
+            <div class="hero-christmas-tree" id="hero-christmas-tree" aria-hidden="true"><div class="hero-tree-glow"></div><div class="hero-tree-star">✦</div><div class="hero-tree-layer tree-top"></div><div class="hero-tree-layer tree-mid"></div><div class="hero-tree-layer tree-low"></div><div class="hero-tree-trunk"></div><i class="hero-tree-light light-1"></i><i class="hero-tree-light light-2"></i><i class="hero-tree-light light-3"></i><i class="hero-tree-light light-4"></i><i class="hero-tree-light light-5"></i><i class="hero-tree-light light-6"></i><i class="hero-tree-light light-7"></i><i class="hero-tree-light light-8"></i><i class="hero-tree-light light-9"></i><span class="hero-tree-caption">A LITTLE CHRISTMAS MAGIC</span></div>
+            <button class="newyear-wish-card" type="button" data-seasonal-open="newyear"><span class="newyear-card-symbol material-symbols-rounded">auto_awesome</span><span><strong>One more orbit.</strong><small>Open your 2027 greeting</small></span><span class="material-symbols-rounded newyear-card-arrow">arrow_outward</span></button>
         </div>
 
         <!-- Right: Existing Interactive 3D Profile Card -->
@@ -216,15 +218,6 @@
     </div>
 </section>
     
-    <!-- Always-available seasonal experiences -->
-    <section class="seasonal-launchpad section" aria-labelledby="seasonal-launchpad-title">
-      <div class="seasonal-launchpad-heading"><p class="seasonal-launchpad-kicker">A LITTLE SEASONAL MAGIC</p><h2 id="seasonal-launchpad-title">Moments worth <span>celebrating.</span></h2><p>Choose a scene. Let it play. Come back whenever you like.</p></div>
-      <div class="seasonal-launchpad-grid">
-        <button class="seasonal-launch-card christmas-launch" type="button" data-seasonal-open="christmas" aria-label="Open Merry Christmas experience"><span class="seasonal-launch-icon material-symbols-rounded" aria-hidden="true">ac_unit</span><span class="seasonal-launch-copy"><strong>Merry Christmas</strong><small>Snowfall, emerald light &amp; warm chimes</small></span><span class="material-symbols-rounded seasonal-launch-arrow" aria-hidden="true">arrow_outward</span></button>
-        <button class="seasonal-launch-card newyear-launch" type="button" data-seasonal-open="newyear" aria-label="Open Happy New Year 2027 experience"><span class="seasonal-launch-icon material-symbols-rounded" aria-hidden="true">flare</span><span class="seasonal-launch-copy"><strong>Happy New Year 2027</strong><small>A cinematic transition from 6 to 7</small></span><span class="material-symbols-rounded seasonal-launch-arrow" aria-hidden="true">arrow_outward</span></button>
-      </div>
-    </section>
-
 <section class="journey-section" id="journey">
     <div class="journey-header">
         <h2>My <span>Journey</span></h2>
@@ -395,21 +388,7 @@
 
 
   <!-- Interactive seasonal experiences, opened independently from the portfolio -->
-  <section id="seasonal-celebration" aria-label="Seasonal experiences" aria-hidden="true">
-    <div class="seasonal-grid" aria-hidden="true"></div><div class="seasonal-grain" aria-hidden="true"></div>
-    <button class="seasonal-close" type="button" aria-label="Close seasonal experience"><span class="material-symbols-rounded" aria-hidden="true">close</span></button>
-    <button class="seasonal-audio-toggle" type="button" aria-pressed="true"><span class="material-symbols-rounded" aria-hidden="true">volume_up</span><span>Sound on</span></button>
-    <div class="seasonal-scene christmas-scene"><div class="snow-field" aria-hidden="true"></div><div class="seasonal-content">
-      <div class="christmas-tree" aria-hidden="true"><span class="tree-star">✦</span><span class="tree-layer one"></span><span class="tree-layer two"></span><span class="tree-layer three"></span><span class="tree-trunk"></span><i class="tree-light l1"></i><i class="tree-light l2"></i><i class="tree-light l3"></i><i class="tree-light l4"></i><i class="tree-light l5"></i></div>
-      <p class="seasonal-eyebrow">A SEASON OF LIGHT · 25 DECEMBER 2026</p><h2 class="seasonal-title"><span class="metal-text">Merry Christmas</span></h2>
-      <p class="seasonal-subtitle">May your days glow with wonder, warmth and possibility.</p><p class="seasonal-signature">PEACE · JOY · NEW BEGINNINGS</p>
-    </div></div>
-    <div class="seasonal-scene newyear-scene"><div class="seasonal-content">
-      <p class="seasonal-eyebrow">THE FINAL MOMENTS OF ONE ORBIT · THE FIRST LIGHT OF ANOTHER</p>
-      <div class="year-stage" aria-label="2026 transforms into 2027"><span class="year-orbit" aria-hidden="true"></span><span class="year-arrow" aria-hidden="true"></span><span class="year-digit">202</span><span class="year-digit year-six">6</span><span class="year-digit year-seven">7</span></div>
-      <h2 class="seasonal-title"><span class="metal-text">Happy New Year</span></h2><p class="seasonal-subtitle">2026 is becoming a memory. 2027 is becoming a possibility.</p><p class="seasonal-signature">NEW YEAR · NEW ORBIT · INFINITE POSSIBILITIES</p>
-    </div><div class="seasonal-flash" aria-hidden="true"></div></div>
-  </section>
+  <section id="seasonal-celebration" aria-label="New Year greeting" aria-hidden="true"><div class="seasonal-grid"></div><div class="seasonal-grain"></div><button class="seasonal-close" type="button" aria-label="Close greeting"><span class="material-symbols-rounded">close</span></button><div class="newyear-experience"><div class="newyear-experience-year" aria-label="2026 becomes 2027"><span>20</span><span>2</span><span class="year-change"><span class="year-six">6</span><span class="year-seven">7</span></span><i class="year-orbit-line"></i></div><div class="newyear-experience-copy"><p class="newyear-kicker">A NEW ORBIT BEGINS</p><h2>Happy New Year<span>.</span></h2><p class="newyear-flow-copy">May the coming year bring fresh ideas, meaningful discoveries, brave beginnings, and the quiet satisfaction of seeing your efforts grow into something extraordinary.</p><span class="newyear-signoff">WELCOME, 2027 <i></i> MAKE IT COUNT</span></div></div></section>
 
   <!-- Footer -->
   <footer class="site-footer glass-card">
