@@ -70,8 +70,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <!-- FontAwesome Icons CDN -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <!-- Material Symbols: consistent, lightweight interface iconography -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0,0&display=swap">
 
     <!-- Custom CSS Files -->
     <link rel="stylesheet" href="css/main.css">
@@ -84,34 +84,32 @@
 <body class="dark-theme">
 
 
-<div id="preloader" aria-label="Loading portfolio" role="status">
-    <div class="preloader-atmosphere" aria-hidden="true">
-      <span class="preloader-orbit orbit-one"></span>
-      <span class="preloader-orbit orbit-two"></span>
-      <span class="preloader-orbit orbit-three"></span>
-      <span class="preloader-node node-one"></span>
-      <span class="preloader-node node-two"></span>
-      <span class="preloader-node node-three"></span>
-      <span class="preloader-crosshair"></span>
-    </div>
-    <div class="preloader-content">
-      <div class="preloader-kicker"><span class="preloader-live-dot"></span> PERSONAL DIGITAL SPACE <span class="preloader-kicker-line"></span> 01 / 04</div>
-      <div class="preloader-emblem" aria-hidden="true">
-        <span class="emblem-ring"></span><span class="emblem-ring ring-inner"></span>
-        <span class="emblem-core"><i class="fa-solid fa-leaf"></i></span>
-        <span class="emblem-spark spark-a"></span><span class="emblem-spark spark-b"></span>
+<div id="preloader" class="portfolio-intro" aria-label="Loading portfolio" role="status">
+    <div class="intro-grid" aria-hidden="true"></div><div class="intro-ambient intro-ambient-one" aria-hidden="true"></div><div class="intro-ambient intro-ambient-two" aria-hidden="true"></div>
+    <header class="intro-topbar">
+      <a class="intro-wordmark" href="#hero" aria-label="Abhinaba Chatterjee portfolio"><span class="wordmark-mark">A<span>.</span></span><span class="wordmark-copy">ABHINABA <small>CHATTERJEE / PORTFOLIO</small></span></a>
+      <span class="intro-status"><i class="intro-status-dot"></i> AVAILABLE FOR WHAT'S NEXT</span>
+    </header>
+    <div class="intro-main">
+      <section class="intro-copy" aria-label="Portfolio introduction">
+        <p class="intro-eyebrow"><span>01</span> PERSONAL DIGITAL SPACE <i></i> EST. 2026</p>
+        <p class="intro-overline">A LITTLE BIT OF SCIENCE. A LOT OF CURIOSITY.</p>
+        <h1 class="intro-heading">Ideas in motion.<br><em>Worlds in progress.</em></h1>
+        <p class="intro-description">Exploring the intersection of agriculture, technology, geospatial thinking and the web.</p>
+        <div class="intro-load"><div class="intro-load-heading"><span>PREPARING YOUR EXPERIENCE</span><strong class="preloader-percent">00%</strong></div><div class="preloader-progress-track"><span class="preloader-progress-fill"></span></div><div class="intro-load-foot"><span id="casino-text">INITIALIZING PORTFOLIO</span><span>PLEASE WAIT</span></div></div>
+      </section>
+      <div class="intro-art" aria-hidden="true">
+        <div class="intro-art-label label-top">AC / DIGITAL PROFILE <span>001</span></div>
+        <div class="intro-orbit orbit-a"></div><div class="intro-orbit orbit-b"></div><div class="intro-orbit orbit-c"></div>
+        <div class="intro-metal-sphere"><span class="sphere-highlight"></span><span class="sphere-line"></span><span class="sphere-core">A<span>.</span></span></div>
+        <span class="intro-satellite satellite-a"></span><span class="intro-satellite satellite-b"></span>
+        <div class="intro-art-label label-bottom"><span>CREATIVE SYSTEMS</span><span>•</span><span>OPEN MIND</span></div>
+        <div class="intro-coordinate coordinate-one">22°34' N<br>88°22' E</div><div class="intro-coordinate coordinate-two">EST. / 2026</div>
       </div>
-      <div class="preloader-text-container">
-        <span class="preloader-label">INTERFACE INITIALIZATION</span>
-        <span id="casino-text">INITIALIZING PORTFOLIO</span>
-      </div>
-      <div class="preloader-progress-track"><span class="preloader-progress-fill"></span></div>
-      <div class="preloader-footer"><span>PERSONAL PORTFOLIO</span><span class="preloader-percent">00%</span><span>SYSTEM READY <i class="fa-solid fa-circle-check"></i></span></div>
     </div>
+    <footer class="intro-footer"><span>DESIGNED TO EXPLORE <b>—</b> BUILT TO EVOLVE</span><span class="intro-footer-center">PERSONAL PORTFOLIO <i></i> SYSTEM READY</span><span>© ABHINABA CHATTERJEE</span></footer>
   </div>
 
-</div>
-  
   <!-- Fixed Glass Navbar -->
   <header class="navbar-wrapper">
     <nav class="glass-navbar" aria-label="Main navigation">
@@ -119,11 +117,11 @@
         <span></span><span></span><span></span>
       </button>
       <ul class="nav-pills" id="primary-navigation" aria-label="Main navigation">
-        <li><a href="#hero" class="nav-pill active"><i class="fa-solid fa-house" aria-hidden="true"></i><span>Home</span></a></li>
-        <li><a href="#journey" class="nav-pill"><i class="fa-solid fa-route" aria-hidden="true"></i><span>Journey</span></a></li>
-        <li><a href="#skills-3d" class="nav-pill"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i><span>Skills</span></a></li>
-        <li><a href="#projects" class="nav-pill"><i class="fa-solid fa-layer-group" aria-hidden="true"></i><span>Projects</span></a></li>
-        <li><a href="#contact" class="nav-pill"><i class="fa-solid fa-message" aria-hidden="true"></i><span>Contact</span></a></li>
+        <li><a href="#hero" class="nav-pill active"><span class="material-symbols-rounded" aria-hidden="true">home</span><span>Home</span></a></li>
+        <li><a href="#journey" class="nav-pill"><span class="material-symbols-rounded" aria-hidden="true">route</span><span>Journey</span></a></li>
+        <li><a href="#skills-3d" class="nav-pill"><span class="material-symbols-rounded" aria-hidden="true">auto_awesome</span><span>Skills</span></a></li>
+        <li><a href="#projects" class="nav-pill"><span class="material-symbols-rounded" aria-hidden="true">layers</span><span>Projects</span></a></li>
+        <li><a href="#contact" class="nav-pill"><span class="material-symbols-rounded" aria-hidden="true">chat_bubble</span><span>Contact</span></a></li>
       </ul>
     </nav>
   </header>
@@ -153,12 +151,12 @@
 
             <div class="hero-actions">
                 <a href="#projects" class="btn btn-primary">
-                    <i class="fa-solid fa-diagram-project"></i>
+                    <span class="material-symbols-rounded">account_tree</span>
                     View Projects
                 </a>
 
                 <a href="#contact" class="btn btn-secondary">
-                    <i class="fa-solid fa-envelope glass-action-icon" aria-hidden="true"></i>
+                    <span class="material-symbols-rounded" aria-hidden="true">mail</span>
                     Get In Touch
                 </a>
             </div>
@@ -175,7 +173,7 @@
 
                     <div class="card-avatar-container">
                         <div class="avatar-placeholder">
-                            <i class="fa-solid fa-user-astronaut"></i>
+                            <span class="material-symbols-rounded">person_4</span>
                         </div>
                     </div>
 
@@ -302,26 +300,26 @@
           
           <!-- Mastered Skills -->
           <div class="skills-box glass-card">
-            <h3><i class="fa-solid fa-circle-check icon-green"></i> Skills Learned</h3>
+            <h3><span class="material-symbols-rounded icon-green">check_circle</span> Skills Learned</h3>
             <div class="pill-cloud">
-              <span class="skill-pill"><i class="fa-brands fa-html5"></i> Web Development</span>
-              <span class="skill-pill"><i class="fa-solid fa-earth-americas"></i> Geoinformatics</span>
-              <span class="skill-pill"><i class="fa-brands fa-js"></i> JavaScript</span>
-              <span class="skill-pill"><i class="fa-solid fa-network-wired"></i> System Simulation</span>
-              <span class="skill-pill"><i class="fa-solid fa-droplet"></i> Baseline Hydroponics</span>
+              <span class="skill-pill"><span class="material-symbols-rounded">code</span> Web Development</span>
+              <span class="skill-pill"><span class="material-symbols-rounded">public</span> Geoinformatics</span>
+              <span class="skill-pill"><span class="material-symbols-rounded">javascript</span> JavaScript</span>
+              <span class="skill-pill"><span class="material-symbols-rounded">hub</span> System Simulation</span>
+              <span class="skill-pill"><span class="material-symbols-rounded">water_drop</span> Baseline Hydroponics</span>
             </div>
           </div>
 
           <!-- Skills Currently Learning -->
           <div class="skills-box glass-card">
-            <h3><i class="fa-solid fa-spinner fa-spin icon-blue"></i> Currently Learning</h3>
+            <h3><span class="material-symbols-rounded icon-blue">progress_activity</span> Currently Learning</h3>
             <div class="pill-cloud">
-              <span class="skill-pill learning"><i class="fa-solid fa-cloud-sun-rain"></i> Smart Climate Agriculture</span>
-              <span class="skill-pill learning"><i class="fa-solid fa-code"></i> Advanced Web Development</span>
-              <span class="skill-pill learning"><i class="fa-brands fa-node-js"></i> Advanced JavaScript</span>
-              <span class="skill-pill learning"><i class="fa-solid fa-laptop-code"></i> Code Editing</span>
-              <span class="skill-pill learning"><i class="fa-solid fa-satellite"></i> Google Earth Engine</span>
-              <span class="skill-pill learning"><i class="fa-solid fa-cubes"></i> Code Integration & Dev</span>
+              <span class="skill-pill learning"><span class="material-symbols-rounded">partly_cloudy_day</span> Smart Climate Agriculture</span>
+              <span class="skill-pill learning"><span class="material-symbols-rounded">code</span> Advanced Web Development</span>
+              <span class="skill-pill learning"><span class="material-symbols-rounded">terminal</span> Advanced JavaScript</span>
+              <span class="skill-pill learning"><span class="material-symbols-rounded">laptop_mac</span> Code Editing</span>
+              <span class="skill-pill learning"><span class="material-symbols-rounded">satellite_alt</span> Google Earth Engine</span>
+              <span class="skill-pill learning"><span class="material-symbols-rounded">deployed_code</span> Code Integration & Dev</span>
             </div>
           </div>
 
@@ -379,7 +377,7 @@
     <section id="contact" class="section contact-section">
       <div class="glass-card contact-card">
         <h2>Get in Touch</h2>
-        <a href="mailto:xtpl.abhi@gmail.com" class="btn btn-primary contact-message-button" aria-label="Send a message"><i class="fa-solid fa-message" aria-hidden="true"></i><span>Message Me</span></a>
+        <a href="mailto:xtpl.abhi@gmail.com" class="btn btn-primary contact-message-button" aria-label="Send a message"><span class="material-symbols-rounded" aria-hidden="true">chat_bubble</span><span>Message Me</span></a>
       </div>
     </section>
 
