@@ -18,4 +18,12 @@ const projectsData = [
     liveUrl: "#",
     githubUrl: "https://github.com"
   }
+  ,{
+    id: 5,
+    title: "GiaAI - Gemini Integrated Assistant",
+    category: "ai",
+    tags: ["Python", "PySide6", "Google Gemini", "Voice AI"],
+    description: "A personal desktop and voice assistant with real-time Gemini voice chat, image understanding, streamed AI responses, and local conversation memory.",
+    githubUrl: "https://github.com/ager-soil/GiaAI"
+  }
 ];
