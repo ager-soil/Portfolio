@@ -324,3 +324,8 @@ button { cursor: pointer; }
   }
   .reveal-on-scroll,.reveal-on-scroll.is-visible { opacity: 1; transform: none; }
 }
+
+@media (max-width: 900px) {
+  .hero-layout { text-align: left; }
+  .hero-actions { justify-content: flex-start; }
+}

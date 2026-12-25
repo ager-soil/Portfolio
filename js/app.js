@@ -102,11 +102,12 @@ document.addEventListener('DOMContentLoaded', () => {
     navbar.classList.toggle('nav-open', open);
     menuToggle.setAttribute('aria-expanded', String(open));
     menuToggle.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
-    menuList.setAttribute('aria-hidden', String(!open));
+    menuList.setAttribute('aria-hidden', String(!open && window.innerWidth <= 700));
     if (restoreFocus) menuToggle.focus();
   };
 
   if (navbar && menuToggle && menuList) {
+    menuList.setAttribute('aria-hidden', String(window.innerWidth <= 700));
     menuToggle.addEventListener('click', () => {
       setMenuOpen(menuToggle.getAttribute('aria-expanded') !== 'true');
     });
