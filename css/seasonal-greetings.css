@@ -49,3 +49,29 @@
 @keyframes yearFlash{0%{opacity:0}18%{opacity:.75}100%{opacity:0}}
 @media(max-width:600px){.seasonal-scene{padding:24px 18px}.seasonal-eyebrow{font-size:7px;letter-spacing:.15em}.seasonal-eyebrow::before,.seasonal-eyebrow::after{width:18px}.seasonal-subtitle{max-width:300px}.seasonal-signature{font-size:7px}.year-seven{left:calc(50% + 14vw)}}
 @media(prefers-reduced-motion:reduce){#seasonal-celebration *,#seasonal-celebration *::before,#seasonal-celebration *::after{animation:none!important;scroll-behavior:auto!important;transition:none!important}.seasonal-scene{transform:none}.year-six{display:none}.year-seven{position:static;opacity:1;transform:none}.seasonal-flash{display:none}}
+
+/* Persistent seasonal launch cards and independently opened scenes */
+.seasonal-launchpad{position:relative;max-width:1120px;margin:clamp(46px,7vw,88px) auto;padding:clamp(24px,4vw,42px);border:1px solid rgba(191,145,94,.2);border-radius:24px;background:radial-gradient(ellipse at 0 0,rgba(176,119,66,.11),transparent 52%),linear-gradient(135deg,rgba(18,22,25,.92),rgba(8,13,17,.88));box-shadow:0 24px 80px rgba(0,0,0,.2);overflow:hidden}
+.seasonal-launchpad::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 20%,rgba(211,177,132,.035) 50%,transparent 80%)}
+.seasonal-launchpad-heading{position:relative;margin-bottom:24px}.seasonal-launchpad-kicker{margin:0 0 10px;color:#c49a6b;font:9px 'IBM Plex Mono',monospace;letter-spacing:.22em}
+.seasonal-launchpad-heading h2{margin:0;color:#e8e8e5;font:500 clamp(25px,4vw,38px)/1.12 'Space Grotesk',sans-serif;letter-spacing:-.045em}.seasonal-launchpad-heading h2 span{color:#c69b6d}
+.seasonal-launchpad-heading>p:last-child{margin:10px 0 0;color:rgba(218,225,222,.56);font:13px 'DM Sans',sans-serif}
+.seasonal-launchpad-grid{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.seasonal-launch-card{display:flex;align-items:center;gap:16px;min-width:0;padding:19px 18px;border:1px solid rgba(194,160,119,.19);border-radius:16px;text-align:left;color:#e8e8e5;background:rgba(255,255,255,.025);cursor:pointer;transition:transform .28s,border-color .28s,background .28s,box-shadow .28s}
+.seasonal-launch-card:hover{transform:translateY(-4px);border-color:rgba(204,163,111,.55);background:rgba(190,145,93,.075);box-shadow:0 14px 34px rgba(0,0,0,.2)}
+.seasonal-launch-icon{display:grid;place-items:center;flex:0 0 48px;width:48px;height:48px;border-radius:14px;color:#d9b98f;background:linear-gradient(145deg,rgba(193,148,94,.17),rgba(193,148,94,.035));font-size:25px}
+.newyear-launch .seasonal-launch-icon{color:#9dd4dc;background:linear-gradient(145deg,rgba(89,170,190,.17),rgba(89,170,190,.035))}
+.seasonal-launch-copy{display:grid;gap:5px;min-width:0}.seasonal-launch-copy strong{font:600 15px 'Space Grotesk',sans-serif}.seasonal-launch-copy small{color:rgba(222,228,225,.5);font:11px 'DM Sans',sans-serif;line-height:1.5}
+.seasonal-launch-arrow{margin-left:auto;color:rgba(205,169,126,.6);font-size:20px;transition:transform .25s}.seasonal-launch-card:hover .seasonal-launch-arrow{transform:translate(3px,-3px)}
+#seasonal-celebration{display:none;opacity:0;visibility:hidden;pointer-events:none}#seasonal-celebration.is-active{display:grid;opacity:1;visibility:visible;pointer-events:auto}
+#seasonal-celebration .seasonal-scene{pointer-events:none}#seasonal-celebration .seasonal-scene.is-current{pointer-events:auto}
+.seasonal-close,.seasonal-audio-toggle{position:absolute;z-index:10;top:clamp(18px,4vw,38px);display:flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 14px;border:1px solid rgba(211,228,226,.22);border-radius:999px;color:rgba(240,245,241,.82);background:rgba(8,14,19,.64);backdrop-filter:blur(12px);font:10px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.seasonal-close{right:clamp(18px,4vw,42px);width:42px;padding:0}.seasonal-audio-toggle{right:calc(clamp(18px,4vw,42px) + 54px)}
+.seasonal-close .material-symbols-rounded,.seasonal-audio-toggle .material-symbols-rounded{font-size:18px}
+.seasonal-close:hover,.seasonal-audio-toggle:hover{border-color:rgba(204,163,111,.65);background:rgba(145,106,67,.2)}
+body.seasonal-open{overflow:hidden}
+.newyear-scene .year-six,.newyear-scene .year-seven{animation:none}
+.newyear-scene.is-current .year-six{animation:sixDepart 2.2s cubic-bezier(.65,0,.25,1) 1.05s forwards}
+.newyear-scene.is-current .year-seven{animation:sevenArrive 1.2s cubic-bezier(.16,1,.3,1) 2.2s forwards}
+@media(max-width:680px){.seasonal-launchpad{margin:38px 16px;padding:22px 18px;border-radius:19px}.seasonal-launchpad-grid{grid-template-columns:1fr;gap:10px}.seasonal-launch-card{padding:15px}.seasonal-launch-icon{flex-basis:42px;width:42px;height:42px}.seasonal-close,.seasonal-audio-toggle{top:14px}.seasonal-close{right:14px}.seasonal-audio-toggle{right:64px;min-height:40px}.seasonal-content{padding-top:30px}}
+@media(prefers-reduced-motion:reduce){.seasonal-launch-card{transition:none}.newyear-scene.is-current .year-six{display:none}.newyear-scene.is-current .year-seven{position:static;opacity:1;transform:none}}
