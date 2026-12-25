@@ -78,6 +78,7 @@
     <link rel="stylesheet" href="css/components.css">
     <link rel="stylesheet" href="css/3d-card.css">
     <link rel="stylesheet" href="css/portfolio-refresh.css">
+    <link rel="stylesheet" href="css/liquid-metal.css">
 </head>
 
 <body class="dark-theme">
@@ -111,9 +112,6 @@
 
 </div>
   
-  <!-- Interactive Three.js Background Canvas -->
-  <canvas id="bg-canvas"></canvas>
-
   <!-- Fixed Glass Navbar -->
   <header class="navbar-wrapper">
     <nav class="glass-navbar" aria-label="Main navigation">
@@ -354,7 +352,7 @@
             <div class="project-content">
               <div class="project-tags"><span class="project-tag">Web Dev</span><span class="project-tag">Three.js</span><span class="project-tag">GSAP</span></div>
               <h3>AgTech Portfolio Showcase</h3>
-              <p>Interactive 3D developer portfolio integrating dynamic glassmorphism UI and web animation mechanics.</p>
+              <p>Interactive 3D developer portfolio integrating dynamic liquid-metal interface and dynamic web animation mechanics.</p>
               <div class="project-links"><a href="https://github.com/ager-soil/Portfolio" class="project-link" rel="noopener noreferrer">View source code</a></div>
             </div>
           </div>
@@ -395,10 +393,8 @@
     </div>
   </footer>
 
-  <!-- External CDN Libraries (Three.js & GSAP) -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <!-- External animation library -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-  <script src="js/planet-background.js"></script>
 
   <!-- Application Logic Scripts -->
   <script src="js/projects-data.js"></script>
@@ -411,7 +407,7 @@
   <!-- AgriTech-themed custom cursor: leaf + orbital sensor -->
   <div class="eco-cursor" id="eco-cursor" aria-hidden="true">
     <span class="eco-cursor-orbit"></span><span class="eco-cursor-leaf">✦</span>
-    <span class="eco-cursor-satellite"></span>
+    
   </div>
   <div class="eco-cursor-trail" id="eco-cursor-trail" aria-hidden="true"></div>
 
