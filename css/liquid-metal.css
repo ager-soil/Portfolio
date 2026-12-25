@@ -426,3 +426,65 @@ body.dark-theme::after{
     animation:none!important;
   }
 }
+
+
+/* ==========================================================
+   FUTURISTIC BRONZE PRECISION CURSOR
+   ========================================================== */
+@media(pointer:fine) and (prefers-reduced-motion:no-preference){
+  html,html *{cursor:none!important}
+}
+@media(pointer:fine) and (prefers-reduced-motion:reduce){
+  html,html *{cursor:auto!important}
+}
+.eco-cursor{
+  width:38px;height:38px;z-index:100000;
+  transform:translate3d(-80px,-80px,0);
+  mix-blend-mode:normal;
+  transition:opacity .18s ease,scale .18s ease,filter .18s ease;
+  filter:drop-shadow(0 0 8px rgba(219,157,109,.34));
+}
+.eco-cursor::before{
+  content:"";
+  position:absolute;inset:4px;border-radius:50%;
+  border:1px solid rgba(231,189,139,.88);
+  box-shadow:0 0 0 3px rgba(196,123,67,.10),0 0 15px rgba(219,157,109,.42),inset 0 0 10px rgba(219,157,109,.12);
+}
+.eco-cursor::after{
+  content:"";position:absolute;left:50%;top:50%;
+  width:3px;height:3px;border-radius:50%;
+  background:#ffe0c1;transform:translate(-50%,-50%);
+  box-shadow:0 0 7px #f0b887,0 0 16px rgba(240,184,135,.85);
+}
+.eco-cursor-orbit{
+  inset:-2px;border:1px dashed rgba(222,167,125,.82);
+  border-radius:50%;
+  animation:ecoOrbitSpin 7s linear infinite;
+}
+.eco-cursor-leaf{
+  inset:0;width:auto;height:auto;border-radius:50%;
+  display:grid;place-items:center;
+  color:#f1c49c;font-family:Arial,sans-serif;
+  font-size:15px;line-height:1;
+  background:transparent;filter:none;
+  text-shadow:0 0 7px rgba(241,196,156,.82),0 0 14px rgba(196,123,67,.55);
+  animation:none;
+}
+.eco-cursor.is-pressed{scale:.76;filter:drop-shadow(0 0 15px rgba(240,184,135,.8))}
+.eco-trail-dot{
+  width:3px;height:3px;
+  background:rgba(239,190,149,.88);
+  box-shadow:0 0 7px rgba(239,190,149,.9),0 0 15px rgba(196,123,67,.55);
+  animation:ecoTrailFade .42s ease-out forwards;
+}
+@keyframes ecoOrbitSpin{to{transform:rotate(360deg)}}
+@keyframes ecoTrailFade{to{opacity:0;transform:translate(-50%,-50%) scale(.15)}}
+@media(pointer:coarse){
+  html,html *{cursor:auto!important}
+  .eco-cursor,.eco-cursor-trail{display:none!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .eco-cursor,.eco-cursor-leaf,.eco-cursor-orbit,.eco-trail-dot{
+    animation:none!important;transition:none!important;
+  }
+}
