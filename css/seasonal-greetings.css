@@ -128,3 +128,10 @@ body.seasonal-open{overflow:hidden}
 @media (prefers-reduced-motion:reduce) {
   .hero-christmas-tree.is-revealed .hero-tree-light { animation:none !important; opacity:1; transform:translate(-50%,-50%) !important; }
 }
+
+/* Keep the alignment offset throughout the lamp reveal animation. */
+@keyframes heroLightOn {
+  0% { opacity:0; transform:translate(-50%,-50%) scale(.2); }
+  65% { opacity:1; transform:translate(-50%,-50%) scale(1.5); box-shadow:0 0 16px 5px rgba(255,216,143,.65); }
+  100% { opacity:.95; transform:translate(-50%,-50%) scale(1); box-shadow:0 0 11px 3px rgba(255,216,143,.48); }
+}
