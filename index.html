@@ -391,9 +391,7 @@
     </div>
   </footer>
 
-  <!-- External animation library -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-
+  <!-- Application Logic Scripts -->
   <!-- Application Logic Scripts -->
   <script src="js/projects-data.js"></script>
   <script src="js/3d-card.js"></script>
@@ -414,7 +412,7 @@
   (() => {
     const cursor = document.getElementById('eco-cursor');
     const trail = document.getElementById('eco-cursor-trail');
-    if (!cursor || !trail || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!cursor || !trail || window.matchMedia('(prefers-reduced-motion: reduce)').matches || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
     let hideTimer, lastTrail = 0;
     const move = (event) => {
       const x = event.clientX, y = event.clientY;
