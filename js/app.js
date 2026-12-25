@@ -5,7 +5,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const container = document.getElementById('projects-container');
   const filterBtns = document.querySelectorAll('.filter-btn');
 
-  const createSafeProjectLink = (href, label, iconClass) => {
+  const createSafeProjectLink = (href, label, iconName) => {
     if (typeof href !== 'string' || !href.trim()) return null;
 
     let parsedUrl;
@@ -24,9 +24,10 @@ document.addEventListener('DOMContentLoaded', () => {
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
 
-    if (iconClass) {
-      const icon = document.createElement('i');
-      icon.className = iconClass;
+    if (iconName) {
+      const icon = document.createElement('span');
+      icon.className = 'material-symbols-rounded';
+      icon.textContent = iconName;
       icon.setAttribute('aria-hidden', 'true');
       link.appendChild(icon);
       link.appendChild(document.createTextNode(' '));
@@ -70,8 +71,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const links = document.createElement('div');
       links.className = 'project-links';
-      const liveLink = createSafeProjectLink(project.liveUrl, 'Live Demo', 'fa-solid fa-arrow-up-right-from-square');
-      const sourceLink = createSafeProjectLink(project.githubUrl, 'Code', 'fa-brands fa-github');
+      const liveLink = createSafeProjectLink(project.liveUrl, 'Live Demo', 'open_in_new');
+      const sourceLink = createSafeProjectLink(project.githubUrl, 'Code', 'code');
       if (liveLink) links.appendChild(liveLink);
       if (sourceLink) links.appendChild(sourceLink);
       if (links.childElementCount) content.appendChild(links);
