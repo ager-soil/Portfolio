@@ -5,7 +5,8 @@ document.addEventListener('DOMContentLoaded', () => {
   if (!card || !wrapper) return;
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduceMotion) {
+  const touchFirst = window.matchMedia('(hover: none), (pointer: coarse)').matches;
+  if (reduceMotion || touchFirst) {
     card.style.transform = 'none';
     return;
   }

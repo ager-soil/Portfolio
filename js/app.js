@@ -96,37 +96,34 @@ document.addEventListener('DOMContentLoaded', () => {
   const navPills = Array.from(document.querySelectorAll('.nav-pill'));
   const navbar = document.querySelector('.glass-navbar, .glass-nav');
   const menuToggle = navbar?.querySelector('.nav-menu-toggle');
-  const menuList = navbar?.querySelector('.nav-pills');
-  const setMenuOpen = (open, restoreFocus = false) => {
+  const menuList = navbar?.querySelector('#primary-navigation');
+  const isMobileNav = () => window.matchMedia('(max-width: 700px)').matches;
+  const setMobileMenu = (open, returnFocus = false) => {
     if (!navbar || !menuToggle || !menuList) return;
-    navbar.classList.toggle('nav-open', open);
-    menuToggle.setAttribute('aria-expanded', String(open));
-    menuToggle.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
-    menuList.setAttribute('aria-hidden', String(!open && window.innerWidth <= 700));
-    if (restoreFocus) menuToggle.focus();
+    const mobile = isMobileNav();
+    const expanded = mobile && open;
+    navbar.classList.toggle('nav-open', expanded);
+    menuToggle.setAttribute('aria-expanded', String(expanded));
+    menuToggle.setAttribute('aria-label', expanded ? 'Close navigation menu' : 'Open navigation menu');
+    menuList.setAttribute('aria-hidden', String(mobile && !expanded));
+    if (returnFocus) menuToggle.focus();
   };
 
   if (navbar && menuToggle && menuList) {
-    menuList.setAttribute('aria-hidden', String(window.innerWidth <= 700));
+    setMobileMenu(false);
     menuToggle.addEventListener('click', () => {
-      setMenuOpen(menuToggle.getAttribute('aria-expanded') !== 'true');
+      setMobileMenu(menuToggle.getAttribute('aria-expanded') !== 'true');
     });
-
-    navPills.forEach(pill => pill.addEventListener('click', () => setMenuOpen(false)));
-
+    navPills.forEach(pill => pill.addEventListener('click', () => setMobileMenu(false)));
     document.addEventListener('click', event => {
-      if (!navbar.contains(event.target)) setMenuOpen(false);
+      if (!navbar.contains(event.target)) setMobileMenu(false);
     });
-
     document.addEventListener('keydown', event => {
       if (event.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') {
-        setMenuOpen(false, true);
+        setMobileMenu(false, true);
       }
     });
-
-    window.addEventListener('resize', () => {
-      if (window.innerWidth > 700) setMenuOpen(false);
-    }, { passive: true });
+    window.addEventListener('resize', () => setMobileMenu(false), { passive: true });
   }
   let navIndicator = navbar?.querySelector('.nav-indicator');
   let activePill = null;
@@ -180,8 +177,8 @@ document.addEventListener('DOMContentLoaded', () => {
         from,
         { transform: targetTransform, width: targetWidth, height: targetHeight }
       ], {
-        duration: 240,
-        easing: 'cubic-bezier(.2, .8, .2, 1)',
+        duration: 720,
+        easing: 'cubic-bezier(.22, 1.28, .36, 1)',
         fill: 'both'
       });
       indicatorAnimation = currentAnimation;
@@ -236,7 +233,9 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Reveal content once as it enters view; keep it visible after that.
+    // Reversible scroll reveal: animate both when entering and leaving view.
+  // Keeping targets observed allows the animation to replay on every visit,
+  // whether the user scrolls down, scrolls back up, or revisits a section.
   const revealTargets = document.querySelectorAll(
     '.journey-year,.skills-box,.project-card,.contact-card,.section-header,.journey-header'
   );
@@ -244,19 +243,35 @@ document.addEventListener('DOMContentLoaded', () => {
   if (reduceMotion || !('IntersectionObserver' in window)) {
     revealTargets.forEach(node => node.classList.add('is-visible'));
   } else {
-    const revealObserver = new IntersectionObserver(entries => {
+    const mobileReveal = window.matchMedia('(max-width: 700px)').matches;
+    const revealObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add('is-visible');
-        revealObserver.unobserve(entry.target);
+        if (mobileReveal) {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('is-visible');
+          revealObserver.unobserve(entry.target);
+        } else {
+          entry.target.classList.toggle('is-visible', entry.isIntersecting);
+        }
       });
-    }, { threshold: 0.08, rootMargin: '0px 0px -3% 0px' });
+    }, { threshold: mobileReveal ? 0.06 : 0.12, rootMargin: '0px 0px -5% 0px' });
 
     revealTargets.forEach((node, index) => {
       node.classList.add('reveal-on-scroll');
-      node.style.setProperty('--reveal-delay', Math.min(index % 3, 2) * 45 + 'ms');
+      node.style.setProperty('--reveal-delay', Math.min(index % 4, 3) * 65 + 'ms');
       revealObserver.observe(node);
     });
   }
 
+  // Pointer position drives a restrained moving reflection on glass panels.
+  const glassTargets = document.querySelectorAll('.glass-card,.skills-box,.project-card,.journey-card,.contact-card');
+  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    glassTargets.forEach(panel => {
+      panel.addEventListener('pointermove', event => {
+        const rect = panel.getBoundingClientRect();
+        panel.style.setProperty('--glass-x', ((event.clientX - rect.left) / rect.width * 100) + '%');
+        panel.style.setProperty('--glass-y', ((event.clientY - rect.top) / rect.height * 100) + '%');
+      }, { passive: true });
+    });
+  }
 });
