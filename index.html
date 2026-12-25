@@ -76,48 +76,21 @@
     <!-- Custom CSS Files -->
     <link rel="stylesheet" href="css/main.css">
     <link rel="stylesheet" href="css/components.css">
-    <link rel="stylesheet" href="css/3d-card.css">
     <link rel="stylesheet" href="css/portfolio-refresh.css">
-    <link rel="stylesheet" href="css/liquid-metal.css">
-    <link rel="stylesheet" href="css/seasonal-greetings.css">
+    <link rel="stylesheet" href="css/clean-mobile.css">
 </head>
 
 <body class="dark-theme">
 
 
-<div id="preloader" class="portfolio-intro" aria-label="Loading portfolio" role="status">
-    <div class="intro-grid" aria-hidden="true"></div><div class="intro-ambient intro-ambient-one" aria-hidden="true"></div><div class="intro-ambient intro-ambient-two" aria-hidden="true"></div>
-    <header class="intro-topbar">
-      <a class="intro-wordmark" href="#hero" aria-label="Abhinaba Chatterjee portfolio"><span class="wordmark-mark">A<span>.</span></span><span class="wordmark-copy">ABHINABA <small>CHATTERJEE / PORTFOLIO</small></span></a>
-      <span class="intro-status"><i class="intro-status-dot"></i> AVAILABLE FOR WHAT'S NEXT</span>
-    </header>
-    <div class="intro-main">
-      <section class="intro-copy" aria-label="Portfolio introduction">
-        <p class="intro-eyebrow"><span>01</span> PERSONAL DIGITAL SPACE <i></i> EST. 2026</p>
-        <p class="intro-overline">A LITTLE BIT OF SCIENCE. A LOT OF CURIOSITY.</p>
-        <h1 class="intro-heading">Ideas in motion.<br><em>Worlds in progress.</em></h1>
-        <p class="intro-description">Exploring the intersection of agriculture, technology, geospatial thinking and the web.</p>
-        <div class="intro-load"><div class="intro-load-heading"><span>PREPARING YOUR EXPERIENCE</span><strong class="preloader-percent">00%</strong></div><div class="preloader-progress-track"><span class="preloader-progress-fill"></span></div><div class="intro-load-foot"><span id="casino-text">INITIALIZING PORTFOLIO</span><span>PLEASE WAIT</span></div></div>
-      </section>
-      <div class="intro-art" aria-hidden="true">
-        <div class="intro-art-label label-top">AC / DIGITAL PROFILE <span>001</span></div>
-        <div class="intro-orbit orbit-a"></div><div class="intro-orbit orbit-b"></div><div class="intro-orbit orbit-c"></div>
-        <div class="intro-metal-sphere"><span class="sphere-highlight"></span><span class="sphere-line"></span><span class="sphere-core">A<span>.</span></span></div>
-        <span class="intro-satellite satellite-a"></span><span class="intro-satellite satellite-b"></span>
-        <div class="intro-art-label label-bottom"><span>CREATIVE SYSTEMS</span><span>•</span><span>OPEN MIND</span></div>
-        <div class="intro-coordinate coordinate-one">22°34' N<br>88°22' E</div><div class="intro-coordinate coordinate-two">EST. / 2026</div>
-      </div>
-    </div>
-    <footer class="intro-footer"><span>DESIGNED TO EXPLORE <b>—</b> BUILT TO EVOLVE</span><span class="intro-footer-center">PERSONAL PORTFOLIO <i></i> SYSTEM READY</span><span>© ABHINABA CHATTERJEE</span></footer>
-  </div>
-
   <!-- Fixed Glass Navbar -->
   <header class="navbar-wrapper">
     <nav class="glass-navbar" aria-label="Main navigation">
+      <a class="nav-brand" href="#hero" aria-label="Abhinaba Chatterjee — home">A<span>.</span></a>
       <button class="nav-menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-navigation">
         <span></span><span></span><span></span>
       </button>
-      <ul class="nav-pills" id="primary-navigation" aria-label="Main navigation">
+      <ul class="nav-pills" id="primary-navigation" aria-label="Main navigation" aria-hidden="true">
         <li><a href="#hero" class="nav-pill active"><span class="material-symbols-rounded" aria-hidden="true">home</span><span>Home</span></a></li>
         <li><a href="#journey" class="nav-pill"><span class="material-symbols-rounded" aria-hidden="true">route</span><span>Journey</span></a></li>
         <li><a href="#skills-3d" class="nav-pill"><span class="material-symbols-rounded" aria-hidden="true">auto_awesome</span><span>Skills</span></a></li>
@@ -137,9 +110,7 @@
 
             <h1 class="hero-title">
                 Hi, I'm Abhinaba Chatterjee<br />
-                <span id="role-rotator" class="highlight-text">
-                    Geoinformatics Specialist
-                </span>
+                <span class="highlight-text">AgriTech &amp; Web Developer</span>
             </h1>
 
             <p class="hero-subtitle">
@@ -160,60 +131,20 @@
                     <span class="material-symbols-rounded" aria-hidden="true">mail</span>
                     Get In Touch
                 </a>
-                <button class="hero-seasonal-trigger" id="christmas-trigger" type="button" aria-expanded="false" aria-controls="hero-christmas-tree"><span class="material-symbols-rounded">park</span> Reveal Christmas</button>
             </div>
-            <div class="hero-christmas-tree" id="hero-christmas-tree" aria-hidden="true"><div class="hero-tree-glow"></div><div class="hero-tree-star">✦</div><div class="hero-tree-layer tree-top"></div><div class="hero-tree-layer tree-mid"></div><div class="hero-tree-layer tree-low"></div><div class="hero-tree-trunk"></div><i class="hero-tree-light light-1"></i><i class="hero-tree-light light-2"></i><i class="hero-tree-light light-3"></i><i class="hero-tree-light light-4"></i><i class="hero-tree-light light-5"></i><i class="hero-tree-light light-6"></i><i class="hero-tree-light light-7"></i><i class="hero-tree-light light-8"></i><i class="hero-tree-light light-9"></i><span class="hero-tree-caption">A LITTLE CHRISTMAS MAGIC</span></div>
-            <button class="newyear-wish-card" type="button" data-seasonal-open="newyear"><span class="newyear-card-symbol material-symbols-rounded">auto_awesome</span><span><strong>One more orbit.</strong><small>Open your 2027 greeting</small></span><span class="material-symbols-rounded newyear-card-arrow">arrow_outward</span></button>
         </div>
 
-        <!-- Right: Existing Interactive 3D Profile Card -->
-        <div class="hero-profile">
-
-            <div class="card-3d-wrapper">
-                <div class="card-3d" id="trading-card">
-
-                    <div class="card-glass-glow"></div>
-
-                    <div class="card-avatar-container">
-                        <div class="avatar-placeholder">
-                            <span class="material-symbols-rounded">person_4</span>
-                        </div>
-                    </div>
-
-                    <div class="card-body">
-                        <h3 class="card-name">Abhinaba Chatterjee</h3>
-                        <p class="card-subtext">
-                            B. Sc. (Hons.) Ag | Sister Nivedita University
-                        </p>
-
-                        <div class="card-stats">
-
-                            <div class="stat-item">
-                                <span class="stat-label">Web Dev & JS</span>
-                                <div class="stat-bar">
-                                    <div class="stat-fill" style="width: 85%;"></div>
-                                </div>
-                            </div>
-
-                            <div class="stat-item">
-                                <span class="stat-label">Geoinformatics</span>
-                                <div class="stat-bar">
-                                    <div class="stat-fill" style="width: 80%;"></div>
-                                </div>
-                            </div>
-
-                            <div class="stat-item">
-                                <span class="stat-label">Hydroponics</span>
-                                <div class="stat-bar">
-                                    <div class="stat-fill" style="width: 75%;"></div>
-                                </div>
-                            </div>
-
-                        </div>
-                    </div></div>
+        <aside class="hero-profile" aria-label="Areas of interest">
+            <div class="profile-summary">
+                <p class="profile-kicker">AREAS OF INTEREST</p>
+                <h2>What I'm exploring</h2>
+                <ul class="profile-focus-list">
+                    <li>Web development and JavaScript</li>
+                    <li>Geoinformatics and GIS</li>
+                    <li>Agriculture and hydroponics</li>
+                </ul>
             </div>
-
-        </div>
+        </aside>
 
     </div>
 </section>
@@ -387,9 +318,6 @@
   </main>
 
 
-  <!-- Interactive seasonal experiences, opened independently from the portfolio -->
-  <section id="seasonal-celebration" aria-label="New Year greeting" aria-hidden="true"><div class="seasonal-grid"></div><div class="seasonal-grain"></div><button class="seasonal-close" type="button" aria-label="Close greeting"><span class="material-symbols-rounded">close</span></button><div class="newyear-experience"><div class="newyear-experience-year" aria-label="2026 becomes 2027"><span>20</span><span>2</span><span class="year-change"><span class="year-six">6</span><span class="year-seven">7</span></span><i class="year-orbit-line"></i></div><div class="newyear-experience-copy"><p class="newyear-kicker">A NEW ORBIT BEGINS</p><h2>Happy New Year<span>.</span></h2><p class="newyear-flow-copy">May the coming year bring fresh ideas, meaningful discoveries, brave beginnings, and the quiet satisfaction of seeing your efforts grow into something extraordinary.</p><span class="newyear-signoff">WELCOME, 2027 <i></i> MAKE IT COUNT</span></div></div></section>
-
   <!-- Footer -->
   <footer class="site-footer glass-card">
     <div class="footer-inner">
@@ -398,62 +326,8 @@
     </div>
   </footer>
 
-  <!-- External animation library -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-
-  <!-- Application Logic Scripts -->
   <script src="js/projects-data.js"></script>
-  <script src="js/3d-card.js"></script>
-  <script src="js/dynamic-rotator.js"></script>
   <script src="js/app.js"></script>
-  <script src="js/preloader.js"></script>
-  <script src="js/seasonal-greetings.js"></script>
-  <script src="js/cyber-network.js"></script>
-
-  <!-- AgriTech-themed custom cursor: leaf + orbital sensor -->
-  <div class="eco-cursor" id="eco-cursor" aria-hidden="true">
-    <span class="eco-cursor-orbit"></span><span class="eco-cursor-leaf">✦</span>
-    
-  </div>
-  <div class="eco-cursor-trail" id="eco-cursor-trail" aria-hidden="true"></div>
-
-  <script>
-  (() => {
-    const cursor = document.getElementById('eco-cursor');
-    const trail = document.getElementById('eco-cursor-trail');
-    if (!cursor || !trail || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    let hideTimer, lastTrail = 0;
-    const move = (event) => {
-      const x = event.clientX, y = event.clientY;
-      cursor.style.opacity = '1';
-      cursor.style.transform = `translate3d(${x + 13}px,${y + 13}px,0)`;
-      if (event.pointerType === 'touch' || event.pointerType === 'pen') {
-        clearTimeout(hideTimer);
-        hideTimer = setTimeout(() => cursor.style.opacity = '0', 1750);
-      }
-      if (performance.now() - lastTrail > 75) {
-        lastTrail = performance.now();
-        const dot = document.createElement('span');
-        dot.className = 'eco-trail-dot';
-        dot.style.left = x + 'px'; dot.style.top = y + 'px';
-        trail.appendChild(dot);
-        setTimeout(() => dot.remove(), 520);
-      }
-    };
-    window.addEventListener('pointermove', move, { passive: true });
-    window.addEventListener('pointerdown', (event) => {
-      cursor.classList.add('is-pressed');
-      move(event);
-      setTimeout(() => cursor.classList.remove('is-pressed'), 220);
-      if (event.pointerType !== 'mouse') {
-        clearTimeout(hideTimer);
-        hideTimer = setTimeout(() => cursor.style.opacity = '0', 1900);
-      }
-    }, { passive: true });
-    window.addEventListener('pointerleave', () => { cursor.style.opacity = '0'; });
-    window.addEventListener('pointerenter', () => { cursor.style.opacity = '1'; });
-  })();
-  </script>
 
 </body>
 </html>

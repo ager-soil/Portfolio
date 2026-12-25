@@ -96,26 +96,36 @@ document.addEventListener('DOMContentLoaded', () => {
   const navPills = Array.from(document.querySelectorAll('.nav-pill'));
   const navbar = document.querySelector('.glass-navbar, .glass-nav');
   const menuToggle = navbar?.querySelector('.nav-menu-toggle');
-  const closeMobileMenu = () => {
-    if (!navbar || !menuToggle) return;
-    navbar.classList.remove('nav-open');
-    menuToggle.setAttribute('aria-expanded', 'false');
-    menuToggle.setAttribute('aria-label', 'Open navigation menu');
+  const menuList = navbar?.querySelector('.nav-pills');
+  const setMenuOpen = (open, restoreFocus = false) => {
+    if (!navbar || !menuToggle || !menuList) return;
+    navbar.classList.toggle('nav-open', open);
+    menuToggle.setAttribute('aria-expanded', String(open));
+    menuToggle.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+    menuList.setAttribute('aria-hidden', String(!open));
+    if (restoreFocus) menuToggle.focus();
   };
-  if (navbar && menuToggle) {
+
+  if (navbar && menuToggle && menuList) {
     menuToggle.addEventListener('click', () => {
-      const isOpen = navbar.classList.toggle('nav-open');
-      menuToggle.setAttribute('aria-expanded', String(isOpen));
-      menuToggle.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+      setMenuOpen(menuToggle.getAttribute('aria-expanded') !== 'true');
     });
-    navPills.forEach(pill => pill.addEventListener('click', closeMobileMenu));
+
+    navPills.forEach(pill => pill.addEventListener('click', () => setMenuOpen(false)));
+
     document.addEventListener('click', event => {
-      if (!navbar.contains(event.target)) closeMobileMenu();
+      if (!navbar.contains(event.target)) setMenuOpen(false);
     });
+
     document.addEventListener('keydown', event => {
-      if (event.key === 'Escape') { closeMobileMenu(); menuToggle.focus(); }
+      if (event.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') {
+        setMenuOpen(false, true);
+      }
     });
-    window.addEventListener('resize', () => { if (window.innerWidth > 700) closeMobileMenu(); }, { passive: true });
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 700) setMenuOpen(false);
+    }, { passive: true });
   }
   let navIndicator = navbar?.querySelector('.nav-indicator');
   let activePill = null;
@@ -169,8 +179,8 @@ document.addEventListener('DOMContentLoaded', () => {
         from,
         { transform: targetTransform, width: targetWidth, height: targetHeight }
       ], {
-        duration: 720,
-        easing: 'cubic-bezier(.22, 1.28, .36, 1)',
+        duration: 240,
+        easing: 'cubic-bezier(.2, .8, .2, 1)',
         fill: 'both'
       });
       indicatorAnimation = currentAnimation;
@@ -225,9 +235,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-    // Reversible scroll reveal: animate both when entering and leaving view.
-  // Keeping targets observed allows the animation to replay on every visit,
-  // whether the user scrolls down, scrolls back up, or revisits a section.
+  // Reveal content once as it enters view; keep it visible after that.
   const revealTargets = document.querySelectorAll(
     '.journey-year,.skills-box,.project-card,.contact-card,.section-header,.journey-header'
   );
@@ -235,28 +243,19 @@ document.addEventListener('DOMContentLoaded', () => {
   if (reduceMotion || !('IntersectionObserver' in window)) {
     revealTargets.forEach(node => node.classList.add('is-visible'));
   } else {
-    const revealObserver = new IntersectionObserver((entries) => {
+    const revealObserver = new IntersectionObserver(entries => {
       entries.forEach(entry => {
-        entry.target.classList.toggle('is-visible', entry.isIntersecting);
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-visible');
+        revealObserver.unobserve(entry.target);
       });
-    }, { threshold: 0.12, rootMargin: '0px 0px -5% 0px' });
+    }, { threshold: 0.08, rootMargin: '0px 0px -3% 0px' });
 
     revealTargets.forEach((node, index) => {
       node.classList.add('reveal-on-scroll');
-      node.style.setProperty('--reveal-delay', Math.min(index % 4, 3) * 65 + 'ms');
+      node.style.setProperty('--reveal-delay', Math.min(index % 3, 2) * 45 + 'ms');
       revealObserver.observe(node);
     });
   }
 
-  // Pointer position drives a restrained moving reflection on glass panels.
-  const glassTargets = document.querySelectorAll('.glass-card,.skills-box,.project-card,.journey-card,.contact-card');
-  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    glassTargets.forEach(panel => {
-      panel.addEventListener('pointermove', event => {
-        const rect = panel.getBoundingClientRect();
-        panel.style.setProperty('--glass-x', ((event.clientX - rect.left) / rect.width * 100) + '%');
-        panel.style.setProperty('--glass-y', ((event.clientY - rect.top) / rect.height * 100) + '%');
-      }, { passive: true });
-    });
-  }
 });
