@@ -476,3 +476,20 @@ a { transition: color .25s ease; }
     filter:none !important;
   }
 }
+
+/* Keep the loader footer as plain text; remove the unwanted glass panel. */
+#preloader .intro-footer {
+  background:transparent !important;
+  -webkit-backdrop-filter:none !important;
+  backdrop-filter:none !important;
+  border:0 !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+  outline:0 !important;
+  padding:0 !important;
+}
+#preloader .intro-footer::before,
+#preloader .intro-footer::after {
+  content:none !important;
+  display:none !important;
+}
