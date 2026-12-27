@@ -1,0 +1,332 @@
+/* =========================================================
+   ELEGANT REVAMP — graphite / ivory / sage / champagne
+   A restrained presentation layer; existing content and
+   interaction logic remain in place.
+   ========================================================= */
+:root {
+  color-scheme: dark;
+  --revamp-bg: #111411;
+  --revamp-panel: #1b201c;
+  --revamp-panel-soft: #222923;
+  --revamp-ivory: #eeeDE5;
+  --revamp-muted: #a8afa5;
+  --revamp-sage: #9aaa96;
+  --revamp-sage-bright: #c1cfb8;
+  --revamp-champagne: #c8b38e;
+  --revamp-border: rgba(238,237,229,.13);
+  --revamp-shadow: 0 24px 70px rgba(0,0,0,.38);
+  --revamp-ease: cubic-bezier(.2,.72,.22,1);
+  --bg-color: var(--revamp-bg);
+  --text-main: var(--revamp-ivory);
+  --text-muted: var(--revamp-muted);
+  --primary-glow: var(--revamp-sage-bright);
+  --secondary-glow: var(--revamp-sage);
+  --accent-green: var(--revamp-sage);
+  --lime: var(--revamp-sage-bright);
+  --lime-deep: var(--revamp-sage);
+  --forest-white: var(--revamp-ivory);
+  --forest-muted: var(--revamp-muted);
+  --metal-bronze: var(--revamp-champagne);
+  --metal-copper: var(--revamp-champagne);
+  --metal-champagne: var(--revamp-champagne);
+  --metal-cyan: var(--revamp-sage);
+  --metal-edge: var(--revamp-border);
+  --metal-shadow: var(--revamp-shadow);
+}
+html {
+  color-scheme: dark;
+  background: var(--revamp-bg);
+  scroll-behavior: smooth;
+  scroll-padding-top: 108px;
+}
+body.dark-theme {
+  color: var(--revamp-ivory);
+  background:
+    radial-gradient(ellipse at 12% 4%, rgba(154,170,150,.12), transparent 34rem),
+    radial-gradient(ellipse at 88% 34%, rgba(200,179,142,.07), transparent 38rem),
+    linear-gradient(145deg,#101310 0%,#171c18 52%,#101310 100%) !important;
+  background-attachment: fixed !important;
+  font-family: "DM Sans", sans-serif;
+}
+body.dark-theme::before {
+  opacity: .10;
+  background-image:
+    linear-gradient(rgba(238,237,229,.045) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(238,237,229,.045) 1px,transparent 1px);
+  background-size: 84px 84px;
+  mask-image: linear-gradient(to bottom,black,transparent 78%);
+}
+body.dark-theme::after { opacity: .035; }
+::selection { color: #172019; background: var(--revamp-sage-bright); }
+:focus-visible { outline-color: var(--revamp-champagne); }
+h1,h2,h3,h4,h5,h6 {
+  color: var(--revamp-ivory);
+  font-family: "Space Grotesk", sans-serif;
+  letter-spacing: -.045em;
+}
+p { color: var(--revamp-muted); }
+.highlight-text,.section-header h2 span,.journey-header h2 span {
+  background: linear-gradient(105deg,#f1efe7 0%,#c1cfb8 52%,#c8b38e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.section {
+  padding-top: clamp(92px,10vw,132px);
+  padding-bottom: clamp(68px,8vw,100px);
+}
+.section-header h2,.journey-header h2 {
+  letter-spacing: -.06em;
+  font-weight: 600;
+}
+.section-header h2::after,.journey-header h2::after {
+  width: 42px;
+  height: 2px;
+  border-radius: 99px;
+  background: linear-gradient(90deg,var(--revamp-sage),var(--revamp-champagne));
+  box-shadow: none;
+}
+.hero-section { min-height: 100svh; padding-top: 104px; }
+.hero-layout {
+  width: min(1280px,100%);
+  gap: clamp(34px,6vw,88px);
+}
+.hero-title {
+  font-size: clamp(2.7rem,5.9vw,5.35rem);
+  line-height: 1.045;
+  letter-spacing: -.075em;
+  font-weight: 600;
+}
+.hero-title .highlight-text {
+  font-size: .70em;
+  letter-spacing: -.055em;
+}
+.hero-subtitle {
+  color: var(--revamp-muted);
+  line-height: 1.9;
+}
+.hero-subtitle strong { color: var(--revamp-ivory); }
+.hero-subtitle .hero-academic-highlight {
+  background: linear-gradient(100deg,var(--revamp-sage-bright),var(--revamp-champagne));
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+.hero-actions { gap: 12px; }
+.btn {
+  border-radius: 999px;
+  padding: 13px 21px;
+  font-weight: 600;
+  transition: transform .3s var(--revamp-ease),background .3s ease,border-color .3s ease,box-shadow .3s ease;
+}
+.btn-primary {
+  color: #172019;
+  background: linear-gradient(120deg,#d5dfce,#aebbab);
+  border: 1px solid rgba(226,235,219,.7);
+  box-shadow: 0 9px 28px rgba(130,151,126,.17),inset 0 1px rgba(255,255,255,.7);
+}
+.btn-primary:hover {
+  transform: translateY(-3px);
+  background: linear-gradient(120deg,#e3e8dc,#c1cfb8);
+  box-shadow: 0 13px 34px rgba(130,151,126,.23);
+}
+.btn-secondary {
+  color: var(--revamp-ivory);
+  border: 1px solid var(--revamp-border);
+  background: rgba(238,237,229,.045);
+}
+.btn-secondary:hover {
+  transform: translateY(-3px);
+  border-color: rgba(193,207,184,.42);
+  background: rgba(154,170,150,.10);
+}
+/* One material language across desktop navigation and mobile menu. */
+.navbar-wrapper { top: 16px; }
+:is(.glass-nav,.glass-navbar) {
+  border: 1px solid rgba(238,237,229,.17) !important;
+  border-radius: 17px !important;
+  background: linear-gradient(145deg,rgba(43,51,44,.94),rgba(20,25,21,.96)) !important;
+  box-shadow: 0 15px 42px rgba(0,0,0,.34),inset 0 1px rgba(255,255,255,.09) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(125%) !important;
+  backdrop-filter: blur(22px) saturate(125%) !important;
+}
+:is(.glass-nav,.glass-navbar)::before {
+  opacity: .24;
+  background: linear-gradient(110deg,transparent 12%,rgba(238,237,229,.12) 35%,transparent 58%,rgba(200,179,142,.08) 78%,transparent);
+  animation: none;
+  transform: none;
+}
+:is(.glass-nav,.glass-navbar)::after { display: none !important; }
+.nav-pill { color: rgba(238,237,229,.70) !important; border-radius: 11px; }
+.nav-pill:hover,.nav-pill.active {
+  color: var(--revamp-ivory) !important;
+  background: rgba(154,170,150,.13) !important;
+  border-color: rgba(193,207,184,.24) !important;
+  box-shadow: inset 0 1px rgba(255,255,255,.08) !important;
+  text-shadow: none !important;
+}
+.nav-pill .material-symbols-rounded,.nav-pill i { color: var(--revamp-sage-bright) !important; }
+:is(.glass-nav,.glass-navbar) .nav-indicator {
+  border: 1px solid rgba(193,207,184,.28) !important;
+  background: rgba(154,170,150,.12) !important;
+  box-shadow: inset 0 1px rgba(255,255,255,.08) !important;
+}
+/* Cards: soft graphite surfaces, fine borders, quiet depth. */
+.glass-card,.skills-box,.project-card,.journey-card,.timeline-card,.contact-card,.card-3d {
+  border: 1px solid var(--revamp-border) !important;
+  border-radius: 22px;
+  background:
+    linear-gradient(145deg,rgba(255,255,255,.045),transparent 42%),
+    linear-gradient(150deg,rgba(35,42,36,.96),rgba(20,25,21,.98)) !important;
+  box-shadow: 0 22px 62px rgba(0,0,0,.30),inset 0 1px rgba(255,255,255,.055) !important;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+.glass-card::before,.skills-box::before,.project-card::before,.journey-card::before,.timeline-card::before,.contact-card::before,.card-3d::before {
+  background: linear-gradient(145deg,rgba(255,255,255,.07),transparent 36%,transparent 72%,rgba(193,207,184,.035)) !important;
+  opacity: .7 !important;
+}
+.glass-card::after,.skills-box::after,.project-card::after,.journey-card::after,.timeline-card::after,.contact-card::after,.card-3d::after {
+  display: none !important;
+}
+.glass-card:hover,.skills-box:hover,.project-card:hover,.journey-card:hover,.timeline-card:hover {
+  border-color: rgba(193,207,184,.29) !important;
+  box-shadow: 0 28px 70px rgba(0,0,0,.36),inset 0 1px rgba(255,255,255,.07) !important;
+  transform: translateY(-4px);
+}
+/* Bring back the dimensional, floating profile card without fighting JS tilt. */
+.card-3d-wrapper {
+  perspective: 1200px;
+  transform-style: preserve-3d;
+  animation: profile-card-float 6.8s ease-in-out infinite;
+  filter: drop-shadow(0 24px 25px rgba(0,0,0,.22));
+}
+.card-3d {
+  width: min(340px,100%);
+  border-radius: 25px !important;
+  border-color: rgba(193,207,184,.25) !important;
+  background:
+    radial-gradient(ellipse at var(--mouse-x,50%) var(--mouse-y,0%),rgba(193,207,184,.17),transparent 48%),
+    linear-gradient(145deg,rgba(255,255,255,.09),transparent 38%),
+    linear-gradient(155deg,#303a31,#1a211b 58%,#151a16) !important;
+  box-shadow: 0 30px 76px rgba(0,0,0,.48),inset 0 1px rgba(255,255,255,.17),0 0 36px rgba(154,170,150,.07) !important;
+  transition: box-shadow .35s ease,border-color .35s ease;
+}
+.card-3d:hover {
+  border-color: rgba(200,179,142,.42) !important;
+  box-shadow: 0 36px 88px rgba(0,0,0,.52),inset 0 1px rgba(255,255,255,.20),0 0 40px rgba(154,170,150,.10) !important;
+}
+.card-glass-glow {
+  opacity: .72;
+  background: radial-gradient(circle at var(--mouse-x,50%) var(--mouse-y,50%),rgba(222,231,214,.20),rgba(154,170,150,.08) 28%,transparent 66%) !important;
+}
+.card-tag {
+  color: var(--revamp-sage-bright) !important;
+  background: rgba(154,170,150,.12) !important;
+  border: 1px solid rgba(193,207,184,.20);
+}
+.card-icon,.avatar-placeholder { color: var(--revamp-sage-bright) !important; }
+.avatar-placeholder {
+  background: linear-gradient(145deg,rgba(193,207,184,.18),rgba(200,179,142,.07)) !important;
+  border-color: rgba(193,207,184,.36) !important;
+  box-shadow: 0 0 30px rgba(154,170,150,.12),inset 0 1px rgba(255,255,255,.16) !important;
+}
+.card-name { color: var(--revamp-ivory) !important; }
+.card-subtext,.stat-label,.card-footer { color: var(--revamp-muted) !important; }
+.stat-bar { background: rgba(238,237,229,.10) !important; }
+.stat-fill { background: linear-gradient(90deg,var(--revamp-sage),var(--revamp-champagne)) !important; }
+.card-footer { border-color: var(--revamp-border) !important; }
+/* New Year greeting remains, with its own elegant matching treatment. */
+.newyear-wish-card {
+  color: var(--revamp-ivory) !important;
+  border: 1px solid rgba(193,207,184,.20) !important;
+  border-radius: 16px !important;
+  background: linear-gradient(135deg,rgba(154,170,150,.12),rgba(200,179,142,.055)) !important;
+  box-shadow: 0 12px 34px rgba(0,0,0,.18),inset 0 1px rgba(255,255,255,.08) !important;
+  transition: transform .3s var(--revamp-ease),border-color .3s ease,background .3s ease !important;
+}
+.newyear-wish-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(200,179,142,.40) !important;
+  background: linear-gradient(135deg,rgba(154,170,150,.17),rgba(200,179,142,.09)) !important;
+}
+.newyear-card-symbol,.newyear-card-arrow { color: var(--revamp-champagne) !important; }
+/* Seasonal overlay is retained only for the New Year experience. */
+#seasonal-celebration { color: var(--revamp-ivory); background: #111713 !important; }
+#seasonal-celebration::before {
+  background:
+    radial-gradient(ellipse at 50% 45%,rgba(154,170,150,.18),transparent 52%),
+    linear-gradient(145deg,#101511,#202820 55%,#111713) !important;
+}
+.seasonal-grid {
+  opacity: .14;
+  background-image: linear-gradient(rgba(193,207,184,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(193,207,184,.08) 1px,transparent 1px);
+}
+.newyear-scene { background: radial-gradient(ellipse at 50% 53%,rgba(154,170,150,.16),transparent 43%),radial-gradient(ellipse at 50% 100%,rgba(200,179,142,.10),transparent 40%) !important; }
+.newyear-scene .seasonal-eyebrow::before,.newyear-scene .seasonal-eyebrow::after { background: linear-gradient(90deg,transparent,var(--revamp-champagne)) !important; }
+.year-digit,.newyear-experience-year {
+  background: linear-gradient(145deg,#f4f1e9 8%,#b8c5b2 42%,#eee4d1 70%,#9aaa96) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+}
+.seasonal-eyebrow,.seasonal-subtitle,.seasonal-signature { color: rgba(238,237,229,.65) !important; }
+/* Neutralize all former winter-only decoration without touching the preloader. */
+.portfolio-snowfall,.portfolio-snowflake { display: none !important; }
+.hero-title::after { content: none !important; }
+.glass-navbar::after { display: none !important; }
+.hero-tree-caption,.hero-christmas-tree,.hero-seasonal-trigger { display: none !important; }
+/* Footer and small UI details share the same palette. */
+.site-footer,.footer-top-link,.social-link,.contact-link {
+  border-color: var(--revamp-border) !important;
+}
+.footer-credit,.footer-top-link { color: var(--revamp-muted) !important; }
+.footer-credit span,.footer-top-link:hover { color: var(--revamp-sage-bright) !important; }
+a { transition: color .25s ease; }
+@keyframes profile-card-float {
+  0%,100% { transform: translate3d(0,0,0) rotate(-.7deg); }
+  50% { transform: translate3d(0,-12px,0) rotate(.7deg); }
+}
+@media (max-width:700px) {
+  .navbar-wrapper { top: 12px !important; right: 12px; padding: 0 12px !important; }
+  :is(.glass-nav,.glass-navbar) {
+    min-width: 54px !important;
+    min-height: 54px !important;
+    border-radius: 17px !important;
+    background: linear-gradient(145deg,rgba(43,51,44,.97),rgba(20,25,21,.98)) !important;
+  }
+  .nav-menu-toggle {
+    color: var(--revamp-ivory) !important;
+    border: 1px solid rgba(238,237,229,.18) !important;
+    border-radius: 13px !important;
+    background: linear-gradient(145deg,rgba(238,237,229,.10),rgba(154,170,150,.08)),#202720 !important;
+    box-shadow: inset 0 1px rgba(255,255,255,.12),0 5px 16px rgba(0,0,0,.20) !important;
+  }
+  .nav-menu-toggle span,.nav-menu-toggle span:nth-child(2) {
+    background: linear-gradient(90deg,var(--revamp-ivory),var(--revamp-sage-bright)) !important;
+    box-shadow: none !important;
+  }
+  :is(.glass-nav,.glass-navbar) .nav-pills {
+    border: 1px solid rgba(238,237,229,.16) !important;
+    border-radius: 17px !important;
+    background: linear-gradient(145deg,rgba(43,51,44,.98),rgba(20,25,21,.99)) !important;
+    box-shadow: 0 18px 44px rgba(0,0,0,.38),inset 0 1px rgba(255,255,255,.10) !important;
+    -webkit-backdrop-filter: blur(24px) saturate(125%) !important;
+    backdrop-filter: blur(24px) saturate(125%) !important;
+  }
+  :is(.glass-nav,.glass-navbar) .nav-pill.active {
+    color: var(--revamp-ivory) !important;
+    background: rgba(154,170,150,.15) !important;
+    border-color: rgba(193,207,184,.25) !important;
+  }
+  .hero-layout { padding-left: 0; padding-right: 0; }
+  .hero-profile { margin-top: 16px; }
+  .card-3d-wrapper { animation-duration: 8s; }
+  .card-3d { width: min(340px,calc(100vw - 44px)); }
+}
+@media (max-width:430px) {
+  .hero-title { font-size: clamp(2.35rem,11vw,3.1rem); }
+  .newyear-wish-card { max-width: 100%; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .card-3d-wrapper { animation: none !important; }
+  .btn,.newyear-wish-card,.glass-card,.project-card,.journey-card { transition: none !important; }
+}
