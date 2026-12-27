@@ -330,3 +330,37 @@ a { transition: color .25s ease; }
   .card-3d-wrapper { animation: none !important; }
   .btn,.newyear-wish-card,.glass-card,.project-card,.journey-card { transition: none !important; }
 }
+
+/* Exact selectors for the retained full-screen New Year greeting. */
+.newyear-experience { color: var(--revamp-ivory); }
+.newyear-experience-year {
+  color: transparent !important;
+  background: linear-gradient(145deg,#f4f1e9 8%,#b8c5b2 42%,#eee4d1 70%,#9aaa96) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  filter: drop-shadow(0 0 26px rgba(154,170,150,.12)) !important;
+}
+.year-orbit-line {
+  background: linear-gradient(90deg,transparent,var(--revamp-sage),var(--revamp-champagne),transparent) !important;
+}
+.newyear-kicker { color: var(--revamp-champagne) !important; }
+.newyear-experience-copy h2 { color: var(--revamp-ivory) !important; }
+.newyear-experience-copy h2 span { color: var(--revamp-sage-bright) !important; }
+.newyear-flow-copy { color: rgba(238,237,229,.73) !important; }
+.newyear-signoff { color: rgba(200,179,142,.68) !important; }
+.newyear-signoff i { background: var(--revamp-champagne) !important; }
+.seasonal-close {
+  color: var(--revamp-ivory) !important;
+  border-color: rgba(238,237,229,.20) !important;
+  background: rgba(28,35,29,.82) !important;
+}
+.seasonal-close:hover {
+  border-color: rgba(200,179,142,.48) !important;
+  background: rgba(154,170,150,.16) !important;
+}
+@media (max-width:700px) {
+  .newyear-experience { grid-template-columns: 1fr; gap: 30px; text-align: center; }
+  .newyear-experience-copy { margin: 0 auto; }
+  .newyear-flow-copy { margin-left: auto; margin-right: auto; }
+  .newyear-signoff { justify-content: center; }
+}
