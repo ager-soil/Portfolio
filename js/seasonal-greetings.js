@@ -1,44 +1,27 @@
 document.addEventListener("DOMContentLoaded", () => {
-  // Keep the New Year experience independent from seasonal decorations.
-  const overlay = document.getElementById("seasonal-celebration");
-  const card = document.querySelector('[data-seasonal-open="newyear"]');
-  const close = overlay?.querySelector(".seasonal-close");
-  if (!overlay || !card || !close) return;
+  const card = document.querySelector(".year-greeting-card");
+  if (!card) return;
 
-  const copy = overlay.querySelector(".newyear-flow-copy");
-  let previousFocus = null;
+  // Start the year handoff only when the greeting card is actually on screen.
+  const start = () => {
+    if (card.classList.contains("is-live")) return;
+    card.classList.add("is-live");
+  };
 
-  function openGreeting() {
-    previousFocus = document.activeElement;
-    overlay.classList.add("is-active");
-    overlay.setAttribute("aria-hidden", "false");
-    document.body.classList.add("seasonal-open");
-    overlay.classList.remove("year-start");
-    void overlay.offsetWidth;
-    overlay.classList.add("year-start");
-    if (copy) {
-      copy.classList.remove("is-flowing");
-      void copy.offsetWidth;
-      copy.classList.add("is-flowing");
-    }
-    close.focus({ preventScroll: true });
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    card.classList.add("is-live");
+    return;
   }
 
-  function closeGreeting() {
-    overlay.classList.remove("is-active", "year-start");
-    overlay.setAttribute("aria-hidden", "true");
-    document.body.classList.remove("seasonal-open");
-    if (previousFocus?.focus) previousFocus.focus({ preventScroll: true });
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) {
+        start();
+        observer.disconnect();
+      }
+    }, { threshold: 0.35 });
+    observer.observe(card);
+  } else {
+    start();
   }
-
-  card.addEventListener("click", openGreeting);
-  close.addEventListener("click", closeGreeting);
-  overlay.addEventListener("click", event => {
-    if (event.target === overlay) closeGreeting();
-  });
-  document.addEventListener("keydown", event => {
-    if (event.key === "Escape" && overlay.classList.contains("is-active")) {
-      closeGreeting();
-    }
-  });
 });
