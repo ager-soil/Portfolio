@@ -364,3 +364,115 @@ a { transition: color .25s ease; }
   .newyear-flow-copy { margin-left: auto; margin-right: auto; }
   .newyear-signoff { justify-content: center; }
 }
+
+
+/* Loading screen: retain the orbital metal-sphere composition, now in the
+   graphite / sage / champagne palette used by the portfolio. */
+#preloader.portfolio-intro {
+  --intro-copper: var(--revamp-sage-bright);
+  --intro-champagne: var(--revamp-champagne);
+  color: var(--revamp-ivory);
+  background:
+    radial-gradient(ellipse at 73% 47%,rgba(154,170,150,.16),transparent 35%),
+    radial-gradient(ellipse at 15% 84%,rgba(200,179,142,.09),transparent 36%),
+    linear-gradient(132deg,#0b100d 0%,#151c16 48%,#0b100d 100%) !important;
+}
+#preloader.portfolio-intro::before {
+  background: linear-gradient(rgba(193,207,184,.055) 1px,transparent 1px),
+              linear-gradient(90deg,rgba(193,207,184,.055) 1px,transparent 1px) !important;
+}
+#preloader.portfolio-intro::after {
+  background: linear-gradient(180deg,rgba(0,0,0,.12),transparent 24% 72%,rgba(0,0,0,.38)) !important;
+}
+#preloader .intro-grid {
+  background: radial-gradient(circle,rgba(193,207,184,.38) 1px,transparent 1.5px) !important;
+}
+#preloader .intro-ambient-one { background:#9aaa96 !important; }
+#preloader .wordmark-mark {
+  border-color:rgba(193,207,184,.48) !important;
+  background:linear-gradient(145deg,rgba(238,237,229,.12),rgba(154,170,150,.12)) !important;
+  box-shadow:inset 0 1px rgba(255,255,255,.20),0 0 24px rgba(154,170,150,.10) !important;
+}
+#preloader .wordmark-mark span,
+#preloader .intro-heading em,
+#preloader .intro-status-dot,
+#preloader .intro-footer-center i { color:var(--revamp-sage-bright) !important; }
+#preloader .intro-status-dot,
+#preloader .intro-footer-center i {
+  background:var(--revamp-sage-bright) !important;
+  box-shadow:0 0 12px rgba(193,207,184,.68) !important;
+}
+#preloader .intro-eyebrow span,
+#preloader .intro-overline,
+#preloader .intro-load-heading strong,
+#preloader .intro-load-foot span:first-child,
+#preloader .intro-footer b { color:var(--revamp-champagne) !important; }
+#preloader .intro-heading em {
+  background:linear-gradient(100deg,#f4f1e9 0%,#c1cfb8 48%,#c8b38e 100%) !important;
+  -webkit-background-clip:text !important;
+  background-clip:text !important;
+}
+#preloader .intro-load-heading { color:rgba(238,237,229,.62) !important; }
+#preloader .preloader-progress-track {
+  background:rgba(238,237,229,.10) !important;
+  box-shadow:0 0 0 1px rgba(193,207,184,.14) !important;
+}
+#preloader .preloader-progress-fill {
+  background:linear-gradient(90deg,#52634f,#9aaa96,#c8b38e,#eee7d8) !important;
+  box-shadow:0 0 15px rgba(193,207,184,.42) !important;
+}
+#preloader .intro-metal-sphere {
+  background:radial-gradient(circle at 31% 22%,#f4f1e9 0%,#c1c8bc 8%,#626b62 21%,#252d27 45%,#101612 67%,#9aaa96 83%,#29312a 100%) !important;
+  box-shadow:inset -18px -24px 40px rgba(0,0,0,.9),inset 12px 8px 24px rgba(255,255,255,.30),0 30px 100px rgba(0,0,0,.65),0 0 70px rgba(154,170,150,.16) !important;
+}
+#preloader .intro-metal-sphere::before {
+  background:linear-gradient(115deg,transparent 30%,rgba(238,237,229,.58) 42%,rgba(193,207,184,.22) 46%,transparent 57%) !important;
+}
+#preloader .intro-metal-sphere::after { border-color:rgba(238,237,229,.18) !important; }
+#preloader .sphere-highlight { background:rgba(238,237,229,.52) !important; }
+#preloader .sphere-line {
+  background:linear-gradient(90deg,transparent,rgba(238,237,229,.44),transparent) !important;
+  box-shadow:0 0 15px rgba(193,207,184,.28) !important;
+}
+#preloader .sphere-core { color:rgba(238,237,229,.90) !important; }
+#preloader .sphere-core span { color:var(--revamp-sage-bright) !important; }
+#preloader .intro-orbit { border-color:rgba(193,207,184,.25) !important; }
+#preloader .orbit-b { border-color:rgba(200,179,142,.24) !important; }
+#preloader .orbit-c { border-color:rgba(238,237,229,.18) !important; }
+#preloader .intro-satellite {
+  border-color:var(--revamp-ivory) !important;
+  background:var(--revamp-sage-bright) !important;
+  box-shadow:0 0 18px rgba(193,207,184,.68) !important;
+}
+#preloader .intro-art::before { border-color:rgba(193,207,184,.12) !important; }
+#preloader .intro-art::after { border-color:rgba(200,179,142,.16) !important; }
+#preloader.sequence-complete .intro-metal-sphere {
+  box-shadow:inset -18px -24px 40px rgba(0,0,0,.9),inset 12px 8px 24px rgba(255,255,255,.30),0 30px 100px rgba(0,0,0,.65),0 0 100px rgba(193,207,184,.28) !important;
+}
+
+/* Preserve the signature 2026 -> 2027 digit handoff in the New Year greeting. */
+#seasonal-celebration.year-start .year-change { perspective:700px; }
+#seasonal-celebration.year-start .year-six {
+  animation: revamp-year-six-out 1.2s cubic-bezier(.65,0,.25,1) 1s forwards !important;
+}
+#seasonal-celebration.year-start .year-seven {
+  animation: revamp-year-seven-in 1.1s cubic-bezier(.16,1,.3,1) 1.8s forwards !important;
+}
+@keyframes revamp-year-six-out {
+  to { opacity:0; transform:translateY(-120%) rotateX(90deg); filter:blur(8px); }
+}
+@keyframes revamp-year-seven-in {
+  0% { opacity:0; transform:translateY(110%) rotateX(-90deg); filter:blur(10px); }
+  75% { opacity:1; transform:translateY(-5%) rotateX(8deg); filter:blur(0); }
+  100% { opacity:1; transform:translateY(0) rotateX(0); filter:drop-shadow(0 0 30px rgba(193,207,184,.25)); }
+}
+@media (prefers-reduced-motion:reduce) {
+  #seasonal-celebration.year-start .year-six { display:none !important; animation:none !important; }
+  #seasonal-celebration.year-start .year-seven {
+    position:static !important;
+    opacity:1 !important;
+    transform:none !important;
+    animation:none !important;
+    filter:none !important;
+  }
+}
