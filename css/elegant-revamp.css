@@ -493,3 +493,11 @@ a { transition: color .25s ease; }
   content:none !important;
   display:none !important;
 }
+
+/* Keep the incoming 7 inside the clipped final-digit window on mobile and desktop. */
+#seasonal-celebration .year-change .year-seven {
+  left:0 !important;
+  right:0 !important;
+  width:100% !important;
+  margin:0 !important;
+}
