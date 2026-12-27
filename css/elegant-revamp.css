@@ -632,3 +632,35 @@ a { transition: color .25s ease; }
   .year-greeting-card.is-live .greeting-six { display:none; }
   .year-greeting-card.is-live .greeting-seven { opacity:1; transform:none; }
 }
+
+/* Fix year digits: each digit needs its own painted gradient.
+   The parent background-clip:text does not paint absolutely-positioned children. */
+.year-greeting-card .greeting-year-prefix,
+.year-greeting-card .greeting-year-two,
+.year-greeting-card .greeting-six,
+.year-greeting-card .greeting-seven {
+  color:transparent !important;
+  background-image:linear-gradient(150deg,#fffdf5 5%,#c1cfb8 35%,#f4e9d4 62%,#9aaa96 90%) !important;
+  -webkit-background-clip:text !important;
+  background-clip:text !important;
+  -webkit-text-fill-color:transparent !important;
+}
+.year-greeting-card .greeting-final-slot {
+  flex:0 0 .60em;
+  min-width:.60em;
+}
+.year-greeting-card .greeting-six,
+.year-greeting-card .greeting-seven {
+  display:grid !important;
+  place-items:center !important;
+  line-height:.92 !important;
+}
+@media (prefers-reduced-motion:reduce) {
+  .year-greeting-card .greeting-six { display:none !important; }
+  .year-greeting-card .greeting-seven {
+    opacity:1 !important;
+    visibility:visible !important;
+    transform:none !important;
+    filter:none !important;
+  }
+}
