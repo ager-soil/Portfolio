@@ -85,6 +85,15 @@
 
 <body class="dark-theme">
 
+<div class="year-roam-layer" aria-hidden="true">
+  <span class="roaming-year roaming-year-one">2024</span>
+  <span class="roaming-year roaming-year-two">2025</span>
+  <span class="roaming-year roaming-year-three">2026</span>
+  <span class="roam-star roam-star-one">✦</span><span class="roam-star roam-star-two">✧</span>
+  <span class="roam-star roam-star-three">✦</span><span class="roam-star roam-star-four">✧</span>
+</div>
+
+
 
 <div id="preloader" class="portfolio-intro" aria-label="Loading portfolio" role="status">
     <div class="intro-grid" aria-hidden="true"></div><div class="intro-ambient intro-ambient-one" aria-hidden="true"></div><div class="intro-ambient intro-ambient-two" aria-hidden="true"></div>
@@ -122,7 +131,28 @@
   </header>
 
   <!-- Main Content Layout -->
+
   <main>
+    <section class="year-greeting-card" aria-labelledby="year-greeting-title">
+      <div class="greeting-light-string greeting-light-string-left" aria-hidden="true"></div>
+      <div class="greeting-light-string greeting-light-string-right" aria-hidden="true"></div>
+      <div class="greeting-sparkles" aria-hidden="true">
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+      </div>
+      <div class="greeting-orbit orbit-outer" aria-hidden="true"></div>
+      <div class="greeting-orbit orbit-inner" aria-hidden="true"></div>
+      <span class="greeting-eyebrow">A NEW ORBIT BEGINS</span>
+      <div class="greeting-year-stage" aria-label="2026 becomes 2027">
+        <span class="greeting-year-prefix">20</span><span class="greeting-year-two">2</span>
+        <span class="greeting-final-slot"><span class="greeting-six">6</span><span class="greeting-seven">7</span></span>
+        <span class="greeting-year-passer" aria-hidden="true">2027</span>
+      </div>
+      <h2 id="year-greeting-title">Happy New Year<span>.</span></h2>
+      <p class="greeting-message">May this year bring fresh ideas, brave beginnings, meaningful discoveries, and the satisfaction of watching every effort grow into something extraordinary.</p>
+      <div class="greeting-signoff"><span></span> WELCOME, 2027 <span></span> MAKE IT COUNT</div>
+      <span class="greeting-bottom-glow" aria-hidden="true"></span>
+    </section>
+
     <section id="hero" class="section hero-section">
     <div class="hero-layout">
 
@@ -155,7 +185,7 @@
                     Get In Touch
                 </a>
             </div>
-            <button class="newyear-wish-card" type="button" data-seasonal-open="newyear"><span class="newyear-card-symbol material-symbols-rounded">auto_awesome</span><span><strong>One more orbit.</strong><small>Open your 2027 greeting</small></span><span class="material-symbols-rounded newyear-card-arrow">arrow_outward</span></button>
+            
         </div>
 
         <!-- Right: Existing Interactive 3D Profile Card -->
@@ -378,9 +408,6 @@
 
   </main>
 
-
-  <!-- Interactive seasonal experiences, opened independently from the portfolio -->
-  <section id="seasonal-celebration" aria-label="New Year greeting" aria-hidden="true"><div class="seasonal-grid"></div><div class="seasonal-grain"></div><button class="seasonal-close" type="button" aria-label="Close greeting"><span class="material-symbols-rounded">close</span></button><div class="newyear-experience"><div class="newyear-experience-year" aria-label="2026 becomes 2027"><span>20</span><span>2</span><span class="year-change"><span class="year-six">6</span><span class="year-seven">7</span></span><i class="year-orbit-line"></i></div><div class="newyear-experience-copy"><p class="newyear-kicker">A NEW ORBIT BEGINS</p><h2>Happy New Year<span>.</span></h2><p class="newyear-flow-copy">May the coming year bring fresh ideas, meaningful discoveries, brave beginnings, and the quiet satisfaction of seeing your efforts grow into something extraordinary.</p><span class="newyear-signoff">WELCOME, 2027 <i></i> MAKE IT COUNT</span></div></div></section>
 
   <!-- Footer -->
   <footer class="site-footer glass-card">
